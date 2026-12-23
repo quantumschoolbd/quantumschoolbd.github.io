@@ -34,6 +34,7 @@ const NOTES = [
   { title: 'বইয়ের নাম', about: 'বইয়ে কী আছে', price: '১৫০ টাকা', cover: 'ebook-1.jpg', form: '' },
   form খালি রাখলে উপরের FORMS.ebook লিংকটা ব্যবহার হবে। cover খালি রাখলে আঁকা মলাট দেখাবে। */
 const EBOOKS = [
+  { title: 'SSC Physics', about: 'নবম-দশম শ্রেণির পদার্থবিজ্ঞান, অধ্যায় ধরে। প্রতিটা টপিকের লেখার ভেতরেই সিমুলেশন। গতি অধ্যায় তৈরি। বাকিগুলো একে একে আসবে।', info: '১৩ অধ্যায়', cover: 'ebook-ssc.jpg', open: '#ssc' },
   { title: 'Vectors: Problem Solving Note', about: 'ভেক্টর আসলে কী, সেখান থেকে শুরু। তারপর যোগ, লব্ধি আর সাম্যাবস্থা। প্রতিটা ধারণা প্রমাণ, ছবি আর ধাপে ধাপে সমাধানসহ। লেখক Hasnat Mohammad Nayeem।', info: '২২ পাতা, সমাধানসহ ৩৩টি উদাহরণ', price: 'দাম শীঘ্রই জানানো হবে', cover: 'ebook-vectors.jpg', form: '' },
 ];
 
@@ -123,7 +124,7 @@ const QUESTIONS = [
 /* ১১. লগইন (Google অ্যাকাউন্ট দিয়ে)। Firebase থেকে পাওয়া তিনটা লেখা এখানে বসালেই চালু হবে।
    খালি থাকলে লগইন পেজে "লগইন শীঘ্রই চালু হবে" দেখাবে। এগুলো গোপন পাসওয়ার্ড নয়, সাইটে রাখা যায়। */
 const LOGIN = {
-  apiKey:     '',
-  authDomain: '',
-  projectId:  '',
+  apiKey:     'AIzaSyCqtfIlAnmJXM5Gujmfey0pE1ck7c7zYYw',
+  authDomain: 'quantum-school-91e5e.firebaseapp.com',
+  projectId:  'quantum-school-91e5e',
 };
