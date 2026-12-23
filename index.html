@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum School</title>
+<meta name="claude:search" content="Bangla physics learning website of Quantum School in navy and green. Visitors search and open notes, ebooks, courses, contests, videos and a blog, answer a daily thinking question, turn a Penrose triangle and try an orbit simulator.">
+<meta name="description" content="Quantum School: বাংলায় ফিজিক্স বুঝে শেখার জায়গা। নোট, ইবুক, কোর্স, কনটেস্ট, ভিডিও ও ব্লগ।">
+<link rel="icon" href="logo.png">
+<style>
+@font-face{font-family:"CM Roman";src:url(cmu-serif.woff2) format("woff2");font-display:swap;unicode-range:U+0-24F,U+2B0-3FF,U+1E00-1FFF,U+2010-2027,U+2030-22FF}
+@font-face{font-family:"CM Roman";src:url(cmu-serif-italic.woff2) format("woff2");font-style:italic;font-display:swap;unicode-range:U+0-24F,U+2B0-3FF,U+1E00-1FFF,U+2010-2027,U+2030-22FF}
+@font-face{font-family:"CM Sans";src:url(cmu-sans-bold.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0-24F,U+2B0-3FF,U+1E00-1FFF,U+2010-2027,U+2030-22FF}
+@font-face{font-family:Kalpurush;src:url(kalpurush.woff2) format("woff2");font-display:swap;size-adjust:112%;unicode-range:U+964-965,U+980-9FF,U+200B-200D,U+25CC}
+/* রং এখানে বদলানো যায়: --navy মূল গাঢ় রং, --go বোতাম ও ঢেউয়ের রং */
+:root{color-scheme:light;--navy:#0c1f42;--go:#38c983;--page:#f6faf9;--ink:#0c1f42;--soft:#42526b;--line:#c5cfda;--pale:#e6f3ed;--text:"CM Roman",Kalpurush,Georgia,serif;--bold:"CM Sans",Kalpurush,Arial,sans-serif}
+.dk{background:var(--navy);color:#fff;--ink:#fff;--soft:#ccd8e8;--line:#ffffff3d;--pale:#ffffff14;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px;scroll-behavior:smooth;background:var(--navy)}
+body{margin:0;background:var(--page);color:var(--ink);font:400 19px/1.6 var(--text);overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0}h1,h2,h3,b,.btn{font-family:var(--bold);font-weight:700}h2{font-size:clamp(31px,3.6vw,42px);line-height:1.2}h3{font-size:25px;line-height:1.28}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}img{max-width:100%;display:block}[hidden]{display:none!important}
+.w{width:min(1136px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:6px 20px;border:1px solid var(--ink);border-radius:3px;background:none;color:var(--ink);font-size:18px;line-height:1.3;text-decoration:none;cursor:pointer}.dk .btn{border-color:#ffffff73}
+.btn.go{background:var(--go);border-color:var(--go)!important;color:#0c1f42}.btn:hover{background:var(--ink);color:var(--page)}.dk .btn:hover{background:#fff;color:#0c1f42}.btn.go:hover{background:#7be3b1;color:#0c1f42}
+.btn i{align-self:stretch;display:grid;place-items:center;width:46px;margin:-6px -20px -6px 18px;border-left:1px solid #ffffff73;color:var(--go)}.btn.go i{background:var(--navy);border-radius:0 2px 2px 0}.btn i svg{width:21px}.btn:not(.go):hover i{color:#0b7a47}
+.btn[aria-disabled]{opacity:.75;pointer-events:none;border-style:dashed}
+:focus-visible{outline:3px solid #ffd94a;outline-offset:2px;box-shadow:0 0 0 2px #0c1f42}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* উপরের বার */
+.top{position:relative;z-index:9}.top .w{width:min(1190px,100% - 40px);display:grid;grid-template-columns:auto minmax(0,460px) auto;justify-content:space-between;align-items:center;gap:14px 24px;padding-block:14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font:700 23px var(--bold);text-decoration:none;white-space:nowrap}.brand img{width:44px;height:44px;flex:none}@media(max-width:420px){.brand{font-size:20px;gap:8px}.brand img{width:38px;height:38px}}
+.seek{position:relative}.seek input{width:100%;height:44px;border:1px solid #ffffff73;border-radius:3px;background:none;color:#fff;font:inherit;font-size:18px;padding:0 44px 0 14px}.seek input::placeholder{color:#ccd8e8}.seek>svg{position:absolute;right:13px;top:12px;width:20px;pointer-events:none}
+.drop{position:absolute;top:calc(100% + 8px);background:#fff;color:#0c1f42;border-radius:3px;box-shadow:0 14px 40px #04102a80;padding:8px;z-index:9}.drop a{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;text-decoration:none;border-radius:2px;line-height:1.35}.drop a:hover,.drop a[aria-current]{background:#e2f4ea}.drop small{font-size:16px;color:#42526b;white-space:nowrap}
+#hits{inset-inline:0;max-height:60vh;overflow:auto}#hits p{padding:10px 12px}
+.ex{position:relative;display:flex;align-items:center;gap:8px}#menu{background:none;border:0;color:#fff;font:400 19px var(--text);min-height:46px;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:8px}#menu svg{width:13px}#menu[aria-expanded=true] svg{rotate:180deg}
+#nav{right:0;width:250px;display:none}#nav.open{display:block}
+@media(max-width:860px){.top .w{grid-template-columns:auto auto}.seek{grid-row:2;grid-column:1/-1}.ex .btn{display:none}.ex #menu{padding-right:0}}
+
+/* প্রথম অংশ */
+.hero{position:relative;overflow:hidden}.hero .w{position:relative}.rain{position:absolute;inset:0;pointer-events:none}.rain img{position:absolute;opacity:.2;rotate:var(--a);animation:fall 60s linear infinite}
+@keyframes fall{0%{translate:0 -70vh;opacity:0}15%,85%{opacity:.2}100%{translate:0 70vh;opacity:0}}
+.a{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:center;padding-block:52px 46px}.a>div{padding-right:24px}.a h1{font-size:clamp(46px,6vw,76px);line-height:1.12}.a h1 span{display:block;color:var(--go)}.a .tag{font-size:23px;line-height:1.5;color:var(--soft);margin:16px 0 28px}
+.tri{border-left:1px solid var(--line);padding-left:40px}.tri canvas{display:block;width:100%;height:330px;touch-action:pan-y;cursor:grab}.tri canvas:active{cursor:grabbing}.tri p{font-size:17px;line-height:1.45;color:var(--soft);margin-top:10px;min-height:2.9em}.tri button{background:none;border:0;padding:8px 0;color:var(--go);font:700 17px var(--bold);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.what{border-top:1px solid var(--line);padding-block:22px 44px}.what h2{font-size:31px;margin-bottom:10px}.what h2 em{font-style:normal;color:var(--go)}.what div{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:14px 60px;color:var(--soft)}
+.wave{display:block;width:100%;height:clamp(56px,8.6vw,120px);background:var(--page);margin-top:-1px}
+@media(max-width:820px){.a,.what div{grid-template-columns:minmax(0,1fr)}.a{padding-block:36px 28px}.a>div{padding:0}.tri{border-left:0;border-top:1px solid var(--line);padding:26px 0 0;margin-top:34px}.tri canvas{height:300px}}
+
+/* সাদা অংশ */
+.sec{padding-block:44px 52px}.hd{border-top:1.5px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 24px;margin-bottom:22px}.hd a{font-weight:700;font-family:var(--bold);font-size:17px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.four>a{padding:4px 26px 8px;text-decoration:none;border-left:1px solid var(--line)}.four>a:first-child{padding-left:0;border:0}.four svg{height:124px;width:150px;margin-bottom:14px;display:block}.four h3{font-size:29px}.four p{color:var(--soft);margin:6px 0 10px;line-height:1.5}.four b,.join b{font-size:17px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}.four>a:hover h3,.join a:hover h3{color:#0b7a47}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 0}.four>a:nth-child(odd){padding-left:0;border:0}}@media(max-width:520px){.four{grid-template-columns:minmax(0,1fr);gap:0}.four>a,.four>a:first-child{border:0;border-bottom:1px solid var(--line);padding:22px 0}.four>a:last-child{border:0}}
+.box{padding:46px 52px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px 56px;align-items:center}.box h2{color:var(--go);font-size:clamp(36px,4.4vw,52px)}.box>div>p{color:var(--soft);margin:12px 0 22px}.box .big{color:#fff;font:700 clamp(24px,2.6vw,31px)/1.4 var(--bold)}.box .ans{border-left:3px solid var(--go);padding-left:18px}.box figure img{width:min(300px,100%);margin:auto}.box figure svg{width:100%;height:250px}
+@media(max-width:820px){.box{grid-template-columns:minmax(0,1fr);padding:34px 24px}.box figure img{width:170px}.box figure svg{height:170px}}
+.vg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}.vg a{text-decoration:none;line-height:1.4}.vg img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px}.vg span{font:700 19px/1.4 var(--bold)}.vg small{display:block;font-size:16px;color:var(--soft)}.vg a:hover span{text-decoration:underline}
+@media(max-width:900px){.vg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.vg{grid-template-columns:minmax(0,1fr)}}
+.join ul{padding:0}.join li{list-style:none;border-bottom:1px solid var(--line)}.join li:first-child a{padding-top:4px}.join a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 130px;gap:4px 24px;align-items:center;padding:18px 0;text-decoration:none}.join p{color:var(--soft)}.join b{text-align:right}
+@media(max-width:700px){.join a{grid-template-columns:minmax(0,1fr) auto}.join p{grid-column:1/-1;grid-row:2}}
+
+/* ভেতরের পেজ */
+.ph{padding-block:46px 42px}.ph h1{font-size:clamp(40px,5vw,60px);line-height:1.15}.ph p{color:var(--soft);max-width:62ch;margin-top:10px}.ph+.sec{padding-block:44px 72px}
+.rows{border-top:1.5px solid var(--ink)}.row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:6px 28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}.row p,.row small{color:var(--soft);font-size:inherit}.row.p{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 36px}.card img,.card .cov{width:100%;aspect-ratio:16/9;object-fit:cover}.card .cov{background:var(--pale)}.card h3{margin-top:16px}.card p{color:var(--soft);margin:4px 0 14px}.card .m{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.card .m b{font-size:21px}
+.cards.one .card{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;align-content:center}.cards.one img,.cards.one .cov{grid-row:1/4}.cards.one h3{align-self:end}
+.none{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px 40px;align-items:center;border-block:1.5px solid var(--line);padding:32px 0}.none svg{width:100%;height:170px}.none p{color:var(--soft);margin:6px 0 18px;max-width:56ch}
+h2.sub{font-size:30px;margin-bottom:18px}*+h2.sub{margin-top:54px}
+.find{width:min(440px,100%);min-height:50px;border:1px solid var(--ink);border-radius:3px;background:#fff;color:inherit;font:inherit;padding:6px 16px;margin-bottom:8px}
+.pl h2{font-size:26px;margin:32px 0 8px}.pl a{display:flex;justify-content:space-between;gap:20px;padding:12px 6px;border-top:1px solid var(--line);text-decoration:none}.pl a:hover{background:var(--pale)}.pl small{font-size:17px;color:var(--soft);white-space:nowrap}
+.fees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px}.fees li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.fees ul{padding:0;border-top:1.5px solid var(--ink)}
+.steps{padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}.steps li{list-style:none;padding:0 24px;border-left:1px solid var(--line);counter-increment:s}.steps li:first-child{padding-left:0;border:0}.steps li::before{content:counter(s,bengali) ". ";font:700 24px var(--bold)}.steps li>b{font-size:23px}.steps p{color:var(--soft);margin-top:4px}
+.post{max-width:740px}.post p,.post ul{margin-bottom:18px}.post h2{font-size:30px;margin:38px 0 12px}.post a{color:#0b6b3f}.post img{margin-bottom:18px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 44px;align-items:center}.lab canvas{width:100%;height:430px;display:block;background:var(--navy)}.lab p{color:var(--soft);margin-top:12px}.lab label{display:block;font:700 19px var(--bold)}.lab input{width:100%;height:44px;accent-color:#0b7a47}.lab output{display:block;font:700 25px/1.35 var(--bold);min-height:2.7em;margin-top:8px}
+@media(max-width:760px){.row,.row.p,.cards,.none,.steps,.fees,.lab{grid-template-columns:minmax(0,1fr)}.row .btn{justify-self:start;margin-top:8px}.cards.one .card{display:block}.none svg{height:140px;width:200px}.fees>div+div{margin-top:44px}.steps{gap:24px}.steps li{padding:0;border:0}.lab canvas{height:320px;order:-1}}
+
+/* নিচের অংশ */
+footer{padding-block:40px 26px}footer .w{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr);gap:30px 40px}footer p{color:var(--soft);max-width:36ch;margin-top:12px}footer h2{font-size:21px;margin-bottom:8px}footer nav a{display:block;padding:6px 0;color:var(--soft);text-decoration:none}footer nav a:hover{text-decoration:underline}.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.soc a{width:46px;height:46px;display:grid;place-items:center;border:1px solid #ffffff52}.soc a:hover{background:#fff;color:#0c1f42}.soc svg{width:21px;fill:currentColor}
+.end{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;color:var(--soft);font-size:17px}
+@media(max-width:700px){footer .w{grid-template-columns:repeat(2,minmax(0,1fr))}footer .w>:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top dk"><div class="w">
+<a class="brand" href="#home"><img src="logo-white.png" alt="" width="44" height="44">Quantum School</a>
+<div class="seek"><input id="sq" type="search" placeholder="Search" aria-label="সাইটে খুঁজো" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><div class="drop" id="hits" hidden></div></div>
+<div class="ex"><button id="menu" aria-expanded="false" aria-controls="nav">Explore<svg viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><a class="btn go" href="#courses">Join a Course</a>
+<nav class="drop" id="nav" aria-label="প্রধান মেনু"><a href="#home">Home</a><a href="#notes">Notes</a><a href="#ebooks">Ebooks</a><a href="#courses">Courses</a><a href="#contest">Contest</a><a href="#videos">Videos</a><a href="#blog">Blog</a><a href="#lab">Orbit Lab</a><a href="#buy">How to Buy</a><a href="#about">About Us</a></nav></div>
+</div></header>
+
+<main>
+<div class="view" id="v-home">
+<section class="hero dk"><div class="rain" aria-hidden="true"><img src="logo-white.png" alt="" style="left:2%;width:35px;animation-duration:64s;animation-delay:-45s;--a:101deg;top:90%"><img src="logo-white.png" alt="" style="left:9%;width:39px;animation-duration:49s;animation-delay:-29s;--a:99deg;top:33%"><img src="logo-white.png" alt="" style="left:17%;width:36px;animation-duration:51s;animation-delay:-10s;--a:14deg;top:49%"><img src="logo-white.png" alt="" style="left:26%;width:33px;animation-duration:63s;animation-delay:-48s;--a:69deg;top:15%"><img src="logo-white.png" alt="" style="left:34%;width:35px;animation-duration:63s;animation-delay:-1s;--a:93deg;top:29%"><img src="logo-white.png" alt="" style="left:43%;width:32px;animation-duration:65s;animation-delay:-23s;--a:117deg;top:51%"><img src="logo-white.png" alt="" style="left:51%;width:28px;animation-duration:52s;animation-delay:-8s;--a:79deg;top:81%"><img src="logo-white.png" alt="" style="left:59%;width:33px;animation-duration:56s;animation-delay:-8s;--a:0deg;top:2%"><img src="logo-white.png" alt="" style="left:67%;width:29px;animation-duration:61s;animation-delay:-61s;--a:21deg;top:23%"><img src="logo-white.png" alt="" style="left:76%;width:30px;animation-duration:68s;animation-delay:-25s;--a:69deg;top:88%"><img src="logo-white.png" alt="" style="left:84%;width:36px;animation-duration:61s;animation-delay:-11s;--a:120deg;top:90%"><img src="logo-white.png" alt="" style="left:91%;width:29px;animation-duration:72s;animation-delay:-38s;--a:2deg;top:48%"><img src="logo-white.png" alt="" style="left:96%;width:32px;animation-duration:58s;animation-delay:-9s;--a:33deg;top:10%"></div><div class="w">
+<div class="a"><div><h1>Learn Physics <span>Outside the Box</span></h1><p class="tag">মুখস্থ নয়, বুঝে শেখো।</p><div class="acts"><a class="btn go" href="#find">শেখা শুরু করো<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></i></a><a class="btn" href="#videos">ভিডিও দেখো<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></i></a></div></div>
+<figure class="tri"><canvas id="tri" role="img" aria-label="পেনরোজ ত্রিভুজ: এক দিক থেকে দেখলে বন্ধ ত্রিভুজ, ঘোরালে বোঝা যায় তিনটা আলাদা বার"></canvas><p id="say">এমন ত্রিভুজ কি সত্যিই বানানো যায়? টেনে ঘুরিয়ে দেখো।</p><button id="turn">কৌশলটা দেখাও</button></figure></div>
+<div class="what"><h2>About <em>Quantum School</em></h2><div><p>Quantum School বাংলায় ফিজিক্স শেখার একটা জায়গা। এটা পরীক্ষার কোচিং নয়। এখানে আমরা ফিজিক্স শিখি, কারণ পৃথিবীটা কীভাবে চলে সেটা জানতে ভালো লাগে। ক্লাসে যা পড়ানো হয় আর আসলে যা ঘটে, তার মাঝের ফাঁকটা আমরা পূরণ করি।</p><p>আগে প্রশ্ন, তারপর ধারণা, তারপর অঙ্ক। মুখস্থ ছাড়াই যেন বোঝা যায়, সেটাই লক্ষ্য। <a href="#about">আমরা কারা</a></p></div></div>
+</div></section>
+<svg class="wave" viewBox="0 0 1280 110" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--navy)" d="M0 0L450 55L450 55.1 L452 55.1 L454 55.1 L456 55.1 L458 55.1 L460 55.0 L462 55.0 L464 54.9 L466 54.8 L468 54.7 L470 54.7 L472 54.6 L474 54.5 L476 54.5 L478 54.4 L480 54.4 L482 54.5 L484 54.5 L486 54.6 L488 54.8 L490 54.9 L492 55.1 L494 55.4 L496 55.6 L498 55.9 L500 56.1 L502 56.3 L504 56.5 L506 56.7 L508 56.7 L510 56.7 L512 56.6 L514 56.4 L516 56.1 L518 55.7 L520 55.2 L522 54.6 L524 54.0 L526 53.3 L528 52.6 L530 52.0 L532 51.5 L534 51.1 L536 50.8 L538 50.7 L540 50.8 L542 51.2 L544 51.7 L546 52.5 L548 53.5 L550 54.7 L552 56.0 L554 57.4 L556 58.8 L558 60.1 L560 61.3 L562 62.3 L564 63.0 L566 63.4 L568 63.4 L570 63.0 L572 62.2 L574 61.0 L576 59.4 L578 57.5 L580 55.3 L582 53.1 L584 50.7 L586 48.4 L588 46.3 L590 44.5 L592 43.1 L594 42.2 L596 41.8 L598 42.0 L600 42.9 L602 44.3 L604 46.3 L606 48.8 L608 51.7 L610 54.8 L612 58.0 L614 61.1 L616 64.1 L618 66.7 L620 68.9 L622 70.5 L624 71.3 L626 71.5 L628 70.9 L630 69.6 L632 67.6 L634 65.0 L636 61.9 L638 58.6 L640 55.0 L642 51.4 L644 48.1 L646 45.0 L648 42.4 L650 40.4 L652 39.1 L654 38.5 L656 38.7 L658 39.5 L660 41.1 L662 43.3 L664 45.9 L666 48.9 L668 52.0 L670 55.2 L672 58.3 L674 61.2 L676 63.7 L678 65.7 L680 67.1 L682 68.0 L684 68.2 L686 67.8 L688 66.9 L690 65.5 L692 63.7 L694 61.6 L696 59.3 L698 56.9 L700 54.7 L702 52.5 L704 50.6 L706 49.0 L708 47.8 L710 47.0 L712 46.6 L714 46.6 L716 47.0 L718 47.7 L720 48.7 L722 49.9 L724 51.2 L726 52.6 L728 54.0 L730 55.3 L732 56.5 L734 57.5 L736 58.3 L738 58.8 L740 59.2 L742 59.3 L744 59.2 L746 58.9 L748 58.5 L750 58.0 L752 57.4 L754 56.7 L756 56.0 L758 55.4 L760 54.8 L762 54.3 L764 53.9 L766 53.6 L768 53.4 L770 53.3 L772 53.3 L774 53.3 L776 53.5 L778 53.7 L780 53.9 L782 54.1 L784 54.4 L786 54.6 L788 54.9 L790 55.1 L792 55.2 L794 55.4 L796 55.5 L798 55.5 L800 55.6 L802 55.6 L804 55.5 L806 55.5 L808 55.4 L810 55.3 L812 55.3 L814 55.2 L816 55.1 L818 55.0 L820 55.0 L822 54.9 L824 54.9 L826 54.9 L828 54.9 L830 54.9L1280 0Z"/><path fill="var(--go)" d="M0 0L450 55L0 110ZM1280 0L830 55L1280 110Z"/><path fill="none" stroke="var(--go)" stroke-width="3" vector-effect="non-scaling-stroke" d="M440 55L450 55.1 L452 55.1 L454 55.1 L456 55.1 L458 55.1 L460 55.0 L462 55.0 L464 54.9 L466 54.8 L468 54.7 L470 54.7 L472 54.6 L474 54.5 L476 54.5 L478 54.4 L480 54.4 L482 54.5 L484 54.5 L486 54.6 L488 54.8 L490 54.9 L492 55.1 L494 55.4 L496 55.6 L498 55.9 L500 56.1 L502 56.3 L504 56.5 L506 56.7 L508 56.7 L510 56.7 L512 56.6 L514 56.4 L516 56.1 L518 55.7 L520 55.2 L522 54.6 L524 54.0 L526 53.3 L528 52.6 L530 52.0 L532 51.5 L534 51.1 L536 50.8 L538 50.7 L540 50.8 L542 51.2 L544 51.7 L546 52.5 L548 53.5 L550 54.7 L552 56.0 L554 57.4 L556 58.8 L558 60.1 L560 61.3 L562 62.3 L564 63.0 L566 63.4 L568 63.4 L570 63.0 L572 62.2 L574 61.0 L576 59.4 L578 57.5 L580 55.3 L582 53.1 L584 50.7 L586 48.4 L588 46.3 L590 44.5 L592 43.1 L594 42.2 L596 41.8 L598 42.0 L600 42.9 L602 44.3 L604 46.3 L606 48.8 L608 51.7 L610 54.8 L612 58.0 L614 61.1 L616 64.1 L618 66.7 L620 68.9 L622 70.5 L624 71.3 L626 71.5 L628 70.9 L630 69.6 L632 67.6 L634 65.0 L636 61.9 L638 58.6 L640 55.0 L642 51.4 L644 48.1 L646 45.0 L648 42.4 L650 40.4 L652 39.1 L654 38.5 L656 38.7 L658 39.5 L660 41.1 L662 43.3 L664 45.9 L666 48.9 L668 52.0 L670 55.2 L672 58.3 L674 61.2 L676 63.7 L678 65.7 L680 67.1 L682 68.0 L684 68.2 L686 67.8 L688 66.9 L690 65.5 L692 63.7 L694 61.6 L696 59.3 L698 56.9 L700 54.7 L702 52.5 L704 50.6 L706 49.0 L708 47.8 L710 47.0 L712 46.6 L714 46.6 L716 47.0 L718 47.7 L720 48.7 L722 49.9 L724 51.2 L726 52.6 L728 54.0 L730 55.3 L732 56.5 L734 57.5 L736 58.3 L738 58.8 L740 59.2 L742 59.3 L744 59.2 L746 58.9 L748 58.5 L750 58.0 L752 57.4 L754 56.7 L756 56.0 L758 55.4 L760 54.8 L762 54.3 L764 53.9 L766 53.6 L768 53.4 L770 53.3 L772 53.3 L774 53.3 L776 53.5 L778 53.7 L780 53.9 L782 54.1 L784 54.4 L786 54.6 L788 54.9 L790 55.1 L792 55.2 L794 55.4 L796 55.5 L798 55.5 L800 55.6 L802 55.6 L804 55.5 L806 55.5 L808 55.4 L810 55.3 L812 55.3 L814 55.2 L816 55.1 L818 55.0 L820 55.0 L822 54.9 L824 54.9 L826 54.9 L828 54.9 L830 54.9L840 55"/></svg>
+<section class="sec" id="find"><div class="w"><div class="hd"><h2>Study Resources</h2><a href="#buy">কেনার নিয়ম</a></div>
+<div class="four">
+<a href="#notes"><svg id="i-notes" aria-hidden="true"></svg><h3>Notes</h3><p>ছবি আর উদাহরণ দিয়ে লেখা বাংলা নোট। সবার জন্য ফ্রি।</p><b>নোট পড়ো</b></a>
+<a href="#ebooks"><svg id="i-ebooks" aria-hidden="true"></svg><h3>Ebooks</h3><p>এক বিষয়ের পুরো গল্প এক বইয়ে, গোড়া থেকে।</p><b>ইবুক দেখো</b></a>
+<a href="#courses"><svg id="i-courses" aria-hidden="true"></svg><h3>Courses</h3><p>ধাপে ধাপে শেখার ক্লাস। ফ্রি আর পেইড, দুটোই আছে।</p><b>কোর্স দেখো</b></a>
+<a href="#blog"><svg id="i-blog" aria-hidden="true"></svg><h3>Blog</h3><p>ফিজিক্স পড়া, ভাবা আর শেখা নিয়ে লেখা।</p><b>লেখা পড়ো</b></a>
+</div></div></section>
+<section id="question"><div class="w box dk"><div><h2>Question of the Day</h2><p class="big" id="qq"></p><p class="ans" id="qa" hidden></p><div class="acts"><button class="btn go" id="qshow">উত্তর দেখাও</button><button class="btn" id="qnext">আরেকটা প্রশ্ন</button></div></div><figure><img src="logo-white.png" alt=""></figure></div></section>
+<section class="sec" style="padding-top:60px"><div class="w"><div class="hd"><h2>Latest on YouTube</h2><a href="#videos">সব প্লেলিস্ট</a></div><div class="vg" id="vg"></div></div></section>
+<section><div class="w box dk"><div id="hc"></div><figure><svg id="i-contest" aria-hidden="true"></svg></figure></div></section>
+<section class="sec join" style="padding-block:60px 72px"><div class="w"><div class="hd"><h2>Join Us</h2></div><ul id="join"></ul></div></section>
+</div>
+
+<div class="view" id="v-notes" hidden><div class="ph dk"><div class="w"><h1>Notes</h1><p>সব নোট ফ্রি। পড়ো, নামিয়ে রাখো, বন্ধুদের দাও।</p></div></div><div class="sec w" id="notes-in"></div></div>
+<div class="view" id="v-ebooks" hidden><div class="ph dk"><div class="w"><h1>Ebooks</h1><p>পছন্দের বই বেছে নাও, গুগল ফর্ম পূরণ করে কিনো। <a href="#buy">কেনার নিয়ম দেখো</a></p></div></div><div class="sec w" id="ebooks-in"></div></div>
+<div class="view" id="v-courses" hidden><div class="ph dk"><div class="w"><h1>Courses</h1><p>ফ্রি কোর্স এখনই YouTube-এ শুরু করতে পারো। পেইড কোর্সে ভর্তি গুগল ফর্মে। <a href="#buy">ভর্তির নিয়ম দেখো</a></p></div></div><div class="sec w" id="courses-in"></div></div>
+<div class="view" id="v-contest" hidden><div class="ph dk"><div class="w"><h1>Contest</h1><p>ভালো প্রশ্ন নিয়ে একসাথে মাথা ঘামানো। রেজিস্ট্রেশন, সময়সূচি আর ফলাফল এখানে।</p></div></div><div class="sec w" id="contest-in"></div></div>
+<div class="view" id="v-videos" hidden><div class="ph dk"><div class="w"><h1>Videos</h1><p>বিষয় ধরে সাজানো YouTube প্লেলিস্ট। যেটা দরকার সেটা খুঁজে নাও।</p></div></div><div class="sec w pl"><label for="q">প্লেলিস্ট খুঁজো</label><br><input class="find" id="q" type="search" placeholder="যেমন: Wave" autocomplete="off"><div id="pl" aria-live="polite"></div></div></div>
+<div class="view" id="v-blog" hidden><div class="ph dk"><div class="w"><h1>Blog</h1><p>ফিজিক্স পড়া, ভাবা আর শেখা নিয়ে লেখা।</p></div></div><div class="sec w" id="blog-in"></div></div>
+<div class="view" id="v-post" hidden><div class="ph dk"><div class="w"><h1 id="pt" style="font-size:clamp(30px,4vw,46px);max-width:22em"></h1><p id="pb"></p></div></div><div class="sec w"><article class="post" id="px"></article><a class="btn" href="#blog">সব লেখা</a></div></div>
+<div class="view" id="v-about" hidden><div class="ph dk"><div class="w"><h1>About Us</h1><p>Quantum School চালায় ফিজিক্স আর ইঞ্জিনিয়ারিংয়ের কয়েকজন শিক্ষার্থী ও সাবেক শিক্ষার্থী।</p></div></div><div class="sec w" id="about-in"></div></div>
+<div class="view" id="v-course" hidden><div class="ph dk"><div class="w"><h1 id="ct" style="font-size:clamp(32px,4.4vw,52px)"></h1><p id="cb"></p><div class="acts" id="ca" style="margin-top:22px"></div></div></div><div class="sec w" id="cx"></div></div>
+<div class="view" id="v-buy" hidden><div class="ph dk"><div class="w"><h1>How to Buy</h1><p>ইবুক কেনা আর পেইড কোর্সে ভর্তি, দুটোই গুগল ফর্ম দিয়ে। আলাদা অ্যাকাউন্ট খুলতে হবে না, একটা Gmail থাকলেই হয়।</p></div></div><div class="sec w">
+<ol class="steps"><li><b>বেছে নাও</b><p>কোন কোর্স, কোন Part বা কোন ইবুক, আর ফি কত দেখে নাও।</p></li><li><b>টাকা পাঠাও</b><p>বিকাশ বা নগদে <b class="pay"></b> নম্বরে <b>সেন্ড মানি</b> করো। ট্রানজেকশন আইডি লিখে রাখো।</p></li><li><b>ফর্ম পূরণ করো</b><p>গুগল ফর্মে নাম, Gmail আর ট্রানজেকশন আইডি দাও। ভুল হলে মিলিয়ে দেখা যাবে না।</p></li><li><b>ক্লাসে ঢোকো</b><p>২৪ থেকে ৪৮ ঘণ্টার মধ্যে ওই Gmail-এ গুগল ক্লাসরুমের ইনভাইট বা ইবুকের লিংক যাবে।</p></li></ol>
+<p style="margin-top:40px;max-width:64ch">সেন্ড মানি ছাড়া অন্যভাবে পাঠানো টাকা গ্রহণ করা হয় না। পিন বা পাসওয়ার্ড আমরা কখনো চাই না, কাউকে দিও না। তোমার বয়স ১৮-র কম হলে টাকা পাঠানোর আগে অভিভাবককে জানাও। সমস্যা হলে WhatsApp করো: <b class="wa"></b></p>
+<div class="acts" style="margin-top:22px"><a class="btn go" href="#courses">কোর্স দেখো</a><a class="btn" href="#ebooks">ইবুক দেখো</a></div></div></div>
+<div class="view" id="v-lab" hidden><div class="ph dk"><div class="w"><h1>Orbit Lab</h1><p>একটা গ্রহকে তারার পাশ দিয়ে ছুড়ে দাও। বেগ একটু বদলালে পথ কীভাবে বদলায় দেখো।</p></div></div><div class="sec w lab"><div><label for="v0">ছোড়ার বেগ</label><input id="v0" type="range" min="0.3" max="1.6" step="0.01" value="1.15"><output id="vo" for="v0"></output><p id="vk"></p></div><canvas id="orbit" role="img" aria-label="তারার চারপাশে গ্রহের কক্ষপথ"></canvas></div></div>
+</main>
+
+<footer class="dk"><div class="w"><div><a class="brand" href="#home"><img src="logo-white.png" alt="" width="44" height="44">Quantum School</a><p>বাংলায় ফিজিক্স বুঝে শেখার জায়গা।</p><div class="soc" id="soc"></div></div>
+<nav aria-label="শেখো"><h2>Learn</h2><a href="#notes">Notes</a><a href="#ebooks">Ebooks</a><a href="#courses">Courses</a><a href="#videos">Videos</a><a href="#blog">Blog</a></nav>
+<nav aria-label="Quantum School"><h2>Quantum School</h2><a href="#about">About Us</a><a href="#contest">Contest</a><a href="#lab">Orbit Lab</a><a href="#buy">How to Buy</a></nav>
+<p class="end" style="max-width:none;margin:0">Thinking outside the box.</p></div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+
+/* ---------- আইসোমেট্রিক আঁকা (নোট, ইবুক, কোর্স, কনটেস্ট) ---------- */
+const TONE={g:['#7fd6a3','#0a7d43','#00532f'],w:['#fff','#e3efe7','#c5dacd'],y:['#ffe88a','#ffd94a','#e5b81d']};
+const P=(x,y,z)=>[(y-x)*.866,(x+y)*.5-z];
+function iso(id,boxes,stroke='#0c1f42'){
+  const el=$(id);if(!el)return;let a=1e9,b=1e9,c=-1e9,d=-1e9,out='';
+  for(const[x,y,z,w,h,t,k]of boxes){const X=x+w,Y=y+h,Z=z+t;
+    [[[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],[[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],[[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]]].forEach((f,i)=>{
+      const p=f.map(v=>P(...v));p.forEach(([u,v])=>{a=Math.min(a,u);b=Math.min(b,v);c=Math.max(c,u);d=Math.max(d,v)});
+      out+=`<path d="M${p.map(q=>q.map(n=>n.toFixed(3))).join('L')}Z" fill="${TONE[k][i]}"/>`})}
+  el.setAttribute('viewBox',[a-.1,b-.1,c-a+.2,d-b+.2].join(' '));el.innerHTML=`<g stroke="${stroke}" stroke-width=".055" stroke-linejoin="round">${out}</g>`}
+const sheets=[[0,.0,0,3,4,.14,'w'],[.25,.25,.5,3,4,.14,'w'],[0,0,1,3,4,.14,'g']],book=[[0,0,0,3.2,4.2,.2,'g'],[.15,0,.2,2.9,4,.8,'w'],[0,0,1,3.2,4.2,.2,'g'],[.9,1,1.2,1.4,2.2,.04,'y']],stairs=[0,1,2,3].map(i=>[i,0,0,1,3.2,3.2-i*.8,i==3?'y':'g']),podium=[[0,0,0,2,2,1.7,'g'],[0,2,0,2,2,2.7,'y'],[0,4,0,2,2,1.1,'g']];
+const page=[[0,0,0,3,4,.25,'g'],...[.5,1,1.5].map(x=>[x+.05,.5,.25,.2,3,.04,'w']),[2.1,.5,.25,.2,1.6,.04,'y']];iso('i-blog',page);iso('i-notes',sheets);iso('i-ebooks',book);iso('i-courses',stairs);iso('i-contest',podium);
+
+/* ---------- পেনরোজ ত্রিভুজ: সত্যিকারের ত্রিমাত্রিক বস্তু ---------- */
+{const cv=$('tri'),g=cv.getContext('2d'),N=4,cells=[];
+for(let i=0;i<=N;i++)cells.push([i,0,0]);for(let i=1;i<=N;i++)cells.push([N,i,0]);for(let i=1;i<=N;i++)cells.push([N,N,i]);
+const key=c=>c.join(),has=new Set(cells.map(key)),add=(a,b,s=1)=>a.map((v,i)=>v+s*b[i]),dirs=[[1,0,0],[0,1,0],[0,0,1],[-1,0,0],[0,-1,0],[0,0,-1]],last=cells.at(-1),
+col=['#0d8f4e','#00602f','#e9fff1','#7fd6a3','#0b6e3c','#04321d'],corners=[[0,0,0],[N,0,0],[N,N,0],[N,N,N]].flatMap(c=>[-.5,.5].flatMap(x=>[-.5,.5].flatMap(y=>[-.5,.5].map(z=>[c[0]+x,c[1]+y,c[2]+z]))));
+let yaw=.9,pit=-.25,W=0,H=0,raf=0;const Y0=Math.PI/4,P0=Math.atan(1/Math.SQRT2);
+function draw(){const y=Y0+yaw,p=P0+pit,sy=Math.sin(y),cy=Math.cos(y),sp=Math.sin(p),cp=Math.cos(p),
+  R=[-sy,cy,0],U=[-sp*cy,-sp*sy,cp],D=[cp*cy,cp*sy,sp],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],A=corners.map(c=>dot(c,R)),B=corners.map(c=>dot(c,U)),a0=Math.min(...A),a1=Math.max(...A),b0=Math.min(...B),b1=Math.max(...B),S=Math.min((W-12)/(a1-a0),(H-24)/(b1-b0)),
+  pr=v=>[W/2+S*(dot(v,R)-(a0+a1)/2),H/2-S*(dot(v,U)-(b0+b1)/2)],open=Math.min(1,Math.max(0,(Math.hypot(yaw,pit)-.03)/.12));
+  g.clearRect(0,0,W,H);g.lineJoin=g.lineCap='round';
+  for(const c of [...cells].sort((a,b)=>dot(a,D)-dot(b,D)))dirs.forEach((n,k)=>{
+    if(has.has(key(add(c,n)))||dot(n,D)<=1e-6)return;
+    const end=c===last,al=end&&k===0?open:1;if(al<=0)return;
+    const e1=dirs[(k+1)%3],e2=dirs[(k+2)%3],m=add(c,n,.5),q=(a,b)=>pr(add(add(m,e1,a),e2,b)),f=[q(-.5,-.5),q(.5,-.5),q(.5,.5),q(-.5,.5)];
+    g.globalAlpha=al;g.fillStyle=g.strokeStyle=col[k];g.lineWidth=.8;g.beginPath();f.forEach(v=>g.lineTo(...v));g.closePath();g.fill();g.stroke();
+    [[e2,-1,0,1],[e1,1,1,2],[e2,1,2,3],[e1,-1,3,0]].forEach(([e,s,i,j])=>{const o=add(c,e,s);
+      if(has.has(key(o))&&!has.has(key(add(o,n))))return;
+      g.globalAlpha=end&&e===dirs[0]&&s===1?open:al;if(!g.globalAlpha)return;
+      g.strokeStyle='#0c1f42';g.lineWidth=Math.max(2,S*.055);g.beginPath();g.moveTo(...f[i]);g.lineTo(...f[j]);g.stroke()})});
+  g.globalAlpha=1}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function to(a,b,ms=1500){cancelAnimationFrame(raf);const y=yaw,p=pit,t0=performance.now();if(still){yaw=a;pit=b;draw();return}
+  const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?4*k**3:1-(2-2*k)**3/2;yaw=y+(a-y)*e;pit=p+(b-p)*e;draw();if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+const label=(o=Math.hypot(yaw,pit)>.1)=>{$('turn').textContent=o?'জোড়া লাগাও':'কৌশলটা দেখাও';$('say').textContent=o?'আসলে তিনটা বার, দুই মাথা কখনো মেলেনি। শুধু একটা দিক থেকে দেখলে মনে হয় মিলেছে।':'এমন ত্রিভুজ কি সত্যিই বানানো যায়? টেনে ঘুরিয়ে দেখো।'};
+$('turn').onclick=()=>{const o=Math.hypot(yaw,pit)>.1;to(o?0:.95,o?0:-.22);label(!o)};
+let d=null;cv.onpointerdown=e=>{cancelAnimationFrame(raf);d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!d)return;yaw-=(e.clientX-d[0])*.008;pit=Math.max(-1.1,Math.min(.8,pit+(e.clientY-d[1])*.006));yaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));d=[e.clientX,e.clientY];draw();label()};
+cv.onpointerup=cv.onpointercancel=()=>{d=null;if(Math.hypot(yaw,pit)<.16){to(0,0,350);$('say').textContent='এই তো! ঠিক এই দিক থেকেই ত্রিভুজটা জোড়া লাগে।'}};
+new ResizeObserver(()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;if(!W)return;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);draw()}).observe(cv);
+setTimeout(()=>to(0,0,1700),350)}
+
+/* ---------- আজকের প্রশ্ন ---------- */
+{const d=new Date;let i=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%QUESTIONS.length;
+const put=()=>{$('qq').textContent=QUESTIONS[i][0];$('qa').textContent=QUESTIONS[i][1];$('qa').hidden=true;$('qshow').hidden=false};
+$('qshow').onclick=()=>{$('qa').hidden=false;$('qshow').hidden=true;$('qnext').focus({preventScroll:true})};$('qnext').onclick=()=>{i=(i+1)%QUESTIONS.length;put()};put()}
+
+/* ---------- কক্ষপথ: G M = 1, শুরুর দূরত্ব = 1, বৃত্তাকার বেগ = 1 ---------- */
+{const cv=$('orbit'),g=cv.getContext('2d'),R=.13;let W=0,H=0,v=1.15,p,q,tr,dead=0,zoom=0,seen=false,run=0,lt=0;
+const reset=()=>{p=[1,0];q=[0,v];tr=[];dead=0};
+const say=()=>{const e=Math.abs(v*v-1),rp=v<1?v*v/(2-v*v):1,k=x=>bn(x.toFixed(1));let t;
+  if(rp<R)t='খুব ধীর। তারার গায়ে আছড়ে পড়ল।';else if(e<.03)t='প্রায় নিখুঁত বৃত্ত।';else if(v*v>=2)t='মুক্তি! গ্রহটা আর ফিরবে না।';else t=v<1?'উপবৃত্ত। ছোড়ার পর তারার কাছে চলে আসে।':'উপবৃত্ত। ছোড়ার পর তারা থেকে দূরে যায়।';
+  $('vo').textContent=t;$('vk').textContent=`পৃথিবীর গা ঘেঁষে ছুড়লে এই বেগ হতো সেকেন্ডে ${k(v*7.9)} কিমি। বৃত্তের জন্য লাগে ৭.৯, আর চিরতরে চলে যেতে ১১.২।`};
+function acc(r){const d=Math.hypot(...r)**3;return[-r[0]/d,-r[1]/d]}
+function step(h){let a=acc(p);q=[q[0]+a[0]*h/2,q[1]+a[1]*h/2];p=[p[0]+q[0]*h,p[1]+q[1]*h];a=acc(p);q=[q[0]+a[0]*h/2,q[1]+a[1]*h/2]}
+function draw(){if(!W)return;const x=v*v,esc=x>=2,far=esc?5:x<1?1:x/(2-x),L=Math.min(far,7),near=x<1?x/(2-x):1,a=(L+near)/2,b=esc?3:Math.max(.35,Math.sqrt(L*near)),z=Math.min(W/(2*a+.6),H/(2*b+.7)),mid=esc?-1.2:v<1?(1-near)/2:(1-L)/2;zoom=zoom?zoom+(z-zoom)*.12:z;
+  const X=r=>W/2+(r[0]-mid)*zoom,Y=r=>H/2-(r[1]-(esc?1:0))*zoom;g.clearRect(0,0,W,H);
+  g.strokeStyle='#9fd8c0';g.globalAlpha=.55;g.lineWidth=1.5;g.setLineDash([4,6]);g.beginPath();const l=x,e=x-1;for(let i=0;i<=240;i++){const th=(esc?-1:-Math.PI)+i/240*(esc?3.2:2*Math.PI),den=1+e*Math.cos(th);if(den<.06)break;const r=l/den;g.lineTo(X([r*Math.cos(th),r*Math.sin(th)]),Y([r*Math.cos(th),r*Math.sin(th)]))}g.stroke();g.setLineDash([]);
+  g.globalAlpha=1;g.strokeStyle='#ffd94a';g.lineWidth=2;g.beginPath();tr.forEach(r=>g.lineTo(X(r),Y(r)));g.stroke();
+  const s=Math.max(7,R*zoom),G=g.createRadialGradient(X([0,0]),Y([0,0]),0,X([0,0]),Y([0,0]),s*2.6);G.addColorStop(0,'#fff6d0');G.addColorStop(.38,'#ffd94a');G.addColorStop(.42,'#ffb84a66');G.addColorStop(1,'#ffb84a00');g.fillStyle=G;g.beginPath();g.arc(X([0,0]),Y([0,0]),s*2.6,0,6.283);g.fill();
+  if(!dead){g.fillStyle='#7fd6ff';g.beginPath();g.arc(X(p),Y(p),7,0,6.283);g.fill()}}
+function loop(t){if(!seen){run=0;return}requestAnimationFrame(loop);const d=Math.min(.05,(t-lt)/1000);lt=t;if(document.hidden)return;
+  if(dead){dead+=d;if(dead>1.6)reset()}else{for(let i=0;i<40;i++){step(d*1.5/40);if(Math.hypot(...p)<R){dead=.01;break}}tr.push([...p]);if(tr.length>420)tr.shift();if(Math.hypot(...p)>9)dead=.5}draw()}
+$('v0').oninput=()=>{v=+$('v0').value;reset();say();if(!run)draw()};
+new ResizeObserver(()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);draw()}).observe(cv);
+reset();say();new IntersectionObserver(e=>{seen=e[0].isIntersecting&&!matchMedia('(prefers-reduced-motion:reduce)').matches;if(seen&&!run){run=1;lt=performance.now();requestAnimationFrame(loop)}}).observe(cv)}
+
+/* ---------- পেজের তথ্য ---------- */
+const web=u=>/^(https?:|mailto:|[\w\u0980-\u09ff .%()-]+\.\w+$)/.test(u||'')?E(u):'';
+const btn=(u,t,wait='ফর্ম শীঘ্রই আসছে')=>web(u)?`<a class="btn go" href="${web(u)}">${t}</a>`:`<span class="btn" aria-disabled="true">${wait}</span>`;
+const none=(id,h,p)=>`<div class="none"><svg id="${id}" aria-hidden="true"></svg><div><h2 class="sub" style="margin:0">${h}</h2><p>${p}</p><div class="acts">${web(LINKS.group)?`<a class="btn go" href="${web(LINKS.group)}">Facebook গ্রুপে যোগ দাও</a>`:''}</div></div></div>`;
+$('notes-in').innerHTML=NOTES.length?'<div class="rows">'+NOTES.map(n=>`<div class="row"><small>${E(n.topic)}</small><div><h3>${E(n.title)}</h3><p>${E(n.about)}</p></div>${btn(n.link,'নোট খোলো','শীঘ্রই আসছে')}</div>`).join('')+'</div>':none('n0','First Note Coming Soon','নোট আসার খবর সবার আগে গ্রুপে পাবে।');
+iso('n0',sheets);
+const card=(c,form,i,word)=>`<div class="card">${web(c.image||c.cover)?`<img src="${web(c.image||c.cover)}" alt="" loading="lazy">`:`<svg class="cov" id="${i}" aria-hidden="true"></svg>`}<h3>${E(c.title)}</h3><p>${E(c.about)}</p><div class="m"><b>${c.price?E(c.price):'ফ্রি'}</b>${c.info?`<span>${E(c.info)}</span>`:''}${c.parts?`<a class="btn" href="#course-${COURSES.indexOf(c)+1}">বিস্তারিত</a>`:''}${c.price?btn(c.form||form,word):btn(c.link,'শুরু করো','শীঘ্রই আসছে')}</div></div>`;
+$('ebooks-in').innerHTML=EBOOKS.length?'<div class="cards'+(EBOOKS.length<2?' one':'')+'">'+EBOOKS.map((c,i)=>card(c,FORMS.ebook,'eb'+i,'কিনো')).join('')+'</div>':none('e0','First Ebook in Progress','বের হলে এখান থেকেই কিনতে পারবে। প্রকাশের দিন জানতে গ্রুপে থাকো।');
+iso('e0',book);EBOOKS.forEach((c,i)=>iso('eb'+i,book));
+const paid=COURSES.filter(c=>c.price),free=COURSES.filter(c=>!c.price);
+$('courses-in').innerHTML=(paid.length?'<h2 class="sub">Paid Courses</h2><div class="cards'+(paid.length<2?' one':'')+'">'+paid.map((c,i)=>card(c,FORMS.course,'co'+i,'ভর্তি হও')).join('')+'</div>':'')+(free.length?'<h2 class="sub">Free Courses</h2><div class="cards">'+free.map((c,i)=>card(c,'','cf'+i,'')).join('')+'</div>':'')+(paid.length?'':'<h2 class="sub">Paid Courses</h2>'+none('c0','New Batch Coming Soon','ভর্তি শুরু হলে এখানে কোর্সের বিবরণ, ফি আর ফর্ম পাবে।'));
+iso('c0',stairs);paid.forEach((c,i)=>iso('co'+i,stairs));free.forEach((c,i)=>iso('cf'+i,stairs));
+const next=CONTESTS.filter(c=>!c.result),past=CONTESTS.filter(c=>c.result),crow=(c,b)=>`<div class="row"><small>${E(c.date)}</small><div><h3>${E(c.title)}</h3><p>${E(c.about)}</p></div>${b}</div>`;
+$('contest-in').innerHTML=(next.length?'<h2 class="sub">Upcoming Contests</h2><div class="rows">'+next.map(c=>crow(c,btn(c.form||FORMS.contest,'রেজিস্ট্রেশন করো'))).join('')+'</div>':none('p0','Next Contest to Be Announced','তারিখ আর নিয়ম ঠিক হলে এখানে রেজিস্ট্রেশন খুলবে। ঘোষণা প্রথমে গ্রুপে যাবে।'))+(past.length?'<h2 class="sub">Past Contests</h2><div class="rows">'+past.map(c=>crow(c,btn(c.result,'ফলাফল দেখো'))).join('')+'</div>':'');
+iso('p0',podium);
+$('hc').innerHTML=next[0]?`<h2>${E(next[0].title)}</h2><p><b>${E(next[0].date)}</b><br>${E(next[0].about)}</p><div class="acts">${btn(next[0].form||FORMS.contest,'রেজিস্ট্রেশন করো')}<a class="btn" href="#contest">বিস্তারিত</a></div>`:'<h2>Contest</h2><p>একটা ভালো প্রবলেম যতটা শেখায়, দশটা মুখস্থ সূত্রও ততটা শেখায় না। ভালো ভালো প্রশ্ন নিয়ে Quantum School কনটেস্ট আসছে। তারিখ ঠিক হলে রেজিস্ট্রেশন এখানেই খুলবে।</p><a class="btn go" href="#contest">কনটেস্টের খবর</a>';
+$('vg').innerHTML=VIDEOS.map(v=>`<a href="${web(v.link)}"><figure><img src="${web(v.image)}" alt="" loading="lazy"></figure><span>${E(v.title)}</span><small>${E(v.time)} মিনিট</small></a>`).join('');
+const J=[['youtube','YouTube Channel','অ্যানিমেশন, কনসেপ্ট আর প্রবলেম সলভিংয়ের ভিডিও।','সাবস্ক্রাইব করো'],['page','Facebook Page','নতুন নোট, কোর্স আর কনটেস্টের ঘোষণা।','ফলো করো'],['group','Facebook Group','প্রশ্ন করো, উত্তর দাও, ভুল ধারণা নিয়ে তর্ক করো।','যোগ দাও'],['discord','Discord Server','একসাথে বসে প্রবলেম সলভ করার জায়গা।','যোগ দাও'],['whatsapp','WhatsApp',LINKS.whatsapp,'মেসেজ দাও'],['email','Email',LINKS.email,'লেখো']].filter(j=>LINKS[j[0]]).map(j=>[j[0]==='whatsapp'?'https://wa.me/88'+LINKS.whatsapp:j[0]==='email'?'mailto:'+LINKS.email:LINKS[j[0]],...j.slice(1)]);
+$('join').innerHTML=J.map(([u,h,p,b])=>`<li><a href="${web(u)}"><h3>${h}</h3><p>${E(p)}</p><b>${b}</b></a></li>`).join('');
+const ICON={'youtube': 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z', 'facebook': 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z', 'discord': 'M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z', 'whatsapp': 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'};$('soc').innerHTML=J.map(([u,h])=>{const k=h!=='Facebook Group'&&Object.keys(ICON).find(k=>h.toLowerCase().startsWith(k));return k?`<a href="${web(u)}" aria-label="${h}" title="${h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg></a>`:''}).join('');
+const list=()=>{const q=$('q').value.trim().toLowerCase(),r=PLAYLISTS.filter(p=>(p[0]+p[1]).toLowerCase().includes(q));
+  $('pl').innerHTML=[...new Set(r.map(p=>p[0]))].map(t=>`<h2>${E(t)}</h2>`+r.filter(p=>p[0]===t).map(p=>`<a href="https://www.youtube.com/playlist?list=${encodeURIComponent(p[3])}"><span>${E(p[1])}</span><small>${bn(p[2])}টি ভিডিও</small></a>`).join('')).join('')||'<p style="margin-top:24px">এই নামে কোনো প্লেলিস্ট নেই। অন্য শব্দ দিয়ে খুঁজে দেখো।</p>'};
+$('q').oninput=list;list();
+
+document.querySelectorAll('.pay').forEach(e=>e.textContent=PAY);document.querySelectorAll('.wa').forEach(e=>e.textContent=LINKS.whatsapp);
+$('about-in').innerHTML=[...new Set(TEAM.map(t=>t[0]))].map(g=>`<h2 class="sub">${E(g)}</h2><div class="rows">`+TEAM.filter(t=>t[0]===g).map(t=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><h3>${E(t[1])}</h3><p>${E(t[2])}</p></div>${web(t[3])?`<a class="btn" href="${web(t[3])}">পোর্টফোলিও</a>`:''}</div>`).join('')+'</div>').join('');
+function course(c){$('ct').textContent=c.title;$('cb').textContent=c.detail||c.about;$('ca').innerHTML=btn(c.form||FORMS.course,'ভর্তি ফর্ম খোলো')+(web(c.demo)?`<a class="btn" href="${web(c.demo)}">ডেমো ক্লাস দেখো</a>`:'')+'<a class="btn" href="#buy">ভর্তির নিয়ম</a>';
+  $('cx').innerHTML=(c.parts?'<h2 class="sub">What Each Part Covers</h2><div class="rows">'+c.parts.map(p=>`<div class="row p"><h3>${E(p[0])}</h3><p>${E(p[1])}</p></div>`).join('')+'</div>':'')+'<h2 class="sub" hidden></h2><div class="fees" style="margin-top:56px">'+(c.fees?'<div><h2 class="sub">Fees</h2><ul>'+c.fees.map(f=>`<li><span>${E(f[0])}</span><b>${E(f[1])}</b></li>`).join('')+'</ul></div>':'')+(c.points?'<div><h2 class="sub">How Classes Work</h2><ul>'+c.points.map(p=>`<li style="font-size:inherit">${E(p)}</li>`).join('')+'</ul></div>':'')+'</div>'}
+
+/* ---------- ব্লগ: blog.txt থেকে ---------- */
+let POSTS=[];
+const inl=s=>E(s).replace(/!\[(.*?)\]\((.*?)\)/g,(m,a,u)=>`<img src="${u}" alt="${a}">`).replace(/\[(.+?)\]\((https?:.*?|#.*?)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const body=t=>{let o='',u=0;for(const l of t.split('\n')){const li=l.startsWith('- ');if(li&&!u)o+='<ul>';if(!li&&u)o+='</ul>';u=li;if(!l.trim())continue;o+=li?`<li>${inl(l.slice(2))}</li>`:l.startsWith('## ')?`<h2>${inl(l.slice(3))}</h2>`:`<p>${inl(l)}</p>`}return o+(u?'</ul>':'')};
+const blog=()=>{$('blog-in').innerHTML=POSTS.length?'<div class="rows">'+POSTS.map((p,i)=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><h3>${E(p.title)}</h3><p>${E(p.summary)}</p></div><a class="btn" href="#post-${POSTS.length-i}">পড়ো</a></div>`).join('')+'</div>':'<p>লেখাগুলো লোড হয়নি। পেজটা আবার খোলো।</p>'};
+fetch('blog.txt').then(r=>r.ok?r.text():'').then(t=>{POSTS=t.replace(/\r/g,'').split('\n').filter(l=>!l.startsWith('//')).join('\n').split(/^=====+\s*$/m).map(b=>{const p={},L=b.trim().split('\n');while(L.length&&/^(title|by|summary|date):/.test(L[0])){const m=L.shift().match(/^(\w+):\s*(.*)$/);p[m[1]]=m[2]}p.text=L.join('\n');return p}).filter(p=>p.title);blog();show()}).catch(blog);
+let kx;const math=()=>{if(!$('px').textContent.includes('$'))return;kx??=(async()=>{const b='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/',s=(u)=>new Promise((y,n)=>{const e=document.createElement('script');e.src=b+u;e.onload=y;e.onerror=n;document.head.append(e)});document.head.insertAdjacentHTML('beforeend',`<link rel="stylesheet" href="${b}katex.min.css">`);await s('katex.min.js');await s('contrib/auto-render.min.js')})();kx.then(()=>renderMathInElement($('px'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})).catch(()=>{})};
+
+/* ---------- পেজ বদল ---------- */
+const NAME={notes:'Notes',ebooks:'Ebooks',courses:'Courses',contest:'Contest',videos:'Videos',blog:'Blog',buy:'How to Buy',about:'About Us',lab:'Orbit Lab'};
+function show(){let h=location.hash.slice(1)||'home',p=null;if(/^post-\d+$/.test(h)){p=POSTS[POSTS.length-h.slice(5)];if(!p&&POSTS.length)h='blog'}
+  let co=/^course-\d+$/.test(h)&&COURSES[h.slice(7)-1];if(co)course(co);
+  const v=co?'course':/^post-/.test(h)?'post':$('v-'+h)?h:'home';
+  if(v==='post'&&p){$('pt').textContent=p.title;$('pb').textContent=[p.by,p.date].filter(Boolean).join(', ');$('px').innerHTML=body(p.text);math()}
+  document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
+  document.querySelectorAll('#nav a').forEach(a=>a.hash.slice(1)===(v==='post'?'blog':v==='course'?'courses':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=(p?p.title:co?co.title:NAME[v]||'')+(p||co||NAME[v]?' | ':'')+'Quantum School';$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
+const jump=()=>{const e=['question','find'].includes(location.hash.slice(1))&&$(location.hash.slice(1));e?e.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'})};
+addEventListener('hashchange',()=>{show();jump()});
+$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+const shut=()=>{$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');$('hits').hidden=true};
+document.addEventListener('click',e=>{if(!e.target.closest('.ex,.seek')||e.target.closest('.drop a')){shut();$('sq').value=''}});addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+
+/* ---------- খোঁজা: পুরো সাইট থেকে ---------- */
+const seek=()=>{const q=$('sq').value.trim().toLowerCase();if(!q){$('hits').hidden=true;return}
+  const all=[...NOTES.map(n=>[n.title,'Note','#notes',n.topic+n.about]),...EBOOKS.map(b=>[b.title,'Ebook','#ebooks',b.about]),...COURSES.map((c,i)=>[c.title,'Course',c.parts?'#course-'+(i+1):'#courses',c.about]),...PLAYLISTS.map(p=>[p[1],'Playlist','https://www.youtube.com/playlist?list='+encodeURIComponent(p[3]),p[0]]),...VIDEOS.map(v=>[v.title,'Video',v.link,'']),...POSTS.map((p,i)=>[p.title,'Blog','#post-'+(POSTS.length-i),p.summary]),...Object.entries(NAME).map(([k,n])=>[n,'Page','#'+k,''])],
+  r=all.filter(x=>(x[0]+' '+x[3]).toLowerCase().includes(q)).slice(0,8);
+  $('hits').innerHTML=r.map(x=>`<a href="${web(x[2])||E(x[2])}"><span>${E(x[0])}</span><small>${x[1]}</small></a>`).join('')||'<p>কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজো।</p>';$('hits').hidden=false};
+$('sq').oninput=$('sq').onfocus=seek;$('sq').onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('a')?.click()};
+show();if(['#question','#find'].includes(location.hash))setTimeout(jump,60);
+}
+</script>
+</body>
+</html>
