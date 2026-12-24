@@ -2,21 +2,21 @@
    ফ্রি অধ্যায়: তার লাইনে file: 'ssc-ch3.js' বসাও।
    পেইড অধ্যায়: paid: true আর price: '১০০ টাকা' বসাও, লেখাটা #admin পেজ থেকে তোলো। */
 const SSC = [
-  { n: '১', bn: 'ভৌত রাশি এবং তাদের পরিমাপ', en: 'Physical Quantities and Measurement' },
+  { n: '১', bn: 'ভৌত রাশি এবং তাদের পরিমাপ', en: 'Physical Quantities and Measurement', paid: true, price: '৫০ টাকা', about: 'বিস্তারিত থিওরি ও গাণিতিক প্রমাণ, লেখার ভেতরে ১৯টা সিমুলেশন আর ১০টা অ্যানিমেশন, NCTB বইয়ের ভুল, অনুশীলনীর সমাধান, প্র্যাকটিস আর ২৬টা MCQ।' },
   { n: '২', bn: 'গতি', en: 'Motion', file: 'ssc-ch2.js?v=551f4533', about: 'আটটা টপিকের বিস্তারিত থিওরি, লেখার ভেতরে ২৫টা সিমুলেশন আর ৮টা অ্যানিমেশন, সমাধানসহ প্র্যাকটিস আর MCQ।' },
   { n: '৩', bn: 'বল', en: 'Force', file: 'ssc-ch3.js?v=35210094' },
   { n: '৪', bn: 'কাজ, ক্ষমতা ও শক্তি', en: 'Work, Power and Energy', file: 'ssc-ch4.js?v=43afd865' },
-  { n: '৫', bn: 'পদার্থের অবস্থা ও চাপ', en: 'States of Matter and Pressure' },
-  { n: '৬', bn: 'বস্তুর ওপর তাপের প্রভাব', en: 'Effects of Heat on Matter' },
-  { n: '৭', bn: 'তরঙ্গ ও শব্দ', en: 'Waves and Sound' },
-  { n: '৮', bn: 'আলোর প্রতিফলন', en: 'Reflection of Light' },
+  { n: '৫', bn: 'পদার্থের অবস্থা ও চাপ', en: 'States of Matter and Pressure', paid: true, price: '৭০ টাকা', about: 'বিস্তারিত থিওরি ও গাণিতিক প্রমাণ, লেখার ভেতরে ২৪টা সিমুলেশন আর ৯টা অ্যানিমেশন, NCTB বইয়ের ভুল, অনুশীলনীর সমাধান, প্র্যাকটিস আর ২৬টা MCQ।' },
+  { n: '৬', bn: 'বস্তুর ওপর তাপের প্রভাব', en: 'Effects of Heat on Matter', paid: true, price: '৭০ টাকা', about: 'বিস্তারিত থিওরি ও গাণিতিক প্রমাণ, লেখার ভেতরে ২৪টা সিমুলেশন আর ৯টা অ্যানিমেশন, NCTB বইয়ের ভুল, অনুশীলনীর সমাধান, প্র্যাকটিস আর ২৬টা MCQ।' },
+  { n: '৭', bn: 'তরঙ্গ ও শব্দ', en: 'Waves and Sound', paid: true, price: '৭০ টাকা', about: 'বিস্তারিত থিওরি ও গাণিতিক প্রমাণ, লেখার ভেতরে ২২টা সিমুলেশন, শব্দ শোনার বোতাম আর ৮টা অ্যানিমেশন, NCTB বইয়ের ভুল, অনুশীলনীর সমাধান, প্র্যাকটিস আর ২০টা MCQ।' },
+  { n: '৮', bn: 'আলোর প্রতিফলন', en: 'Reflection of Light', paid: true, price: '৭০ টাকা', about: 'বিস্তারিত থিওরি ও গাণিতিক প্রমাণ, লেখার ভেতরে ১৯টা সিমুলেশন আর ৭টা অ্যানিমেশন, NCTB বইয়ের ভুল, অনুশীলনীর সমাধান, প্র্যাকটিস আর ২০টা MCQ।' },
   { n: '৯', bn: 'আলোর প্রতিসরণ', en: 'Refraction of Light' },
   { n: '১০', bn: 'স্থির বিদ্যুৎ', en: 'Static Electricity' },
   { n: '১১', bn: 'চল বিদ্যুৎ', en: 'Current Electricity' },
   { n: '১২', bn: 'বিদ্যুতের চৌম্বক ক্রিয়া', en: 'Magnetic Effects of Current' },
   { n: '১৩', bn: 'তেজস্ক্রিয়তা ও ইলেকট্রনিকস', en: 'Radioactivity and Electronics' },
 ];
-const SSC_ALL = { price: '' };   /* পুরো বই একসাথে কেনার দাম, যেমন '৫০০ টাকা' */
+const SSC_ALL = { price: '৬০০ টাকা' };   /* পুরো বই একসাথে কেনার দাম, যেমন '৫০০ টাকা' */
 const BOOK = {};   /* অধ্যায়ের ফাইল এখানে নিজেকে যোগ করে */
 
 const SimKit = (() => {
