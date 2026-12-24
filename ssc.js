@@ -4,8 +4,8 @@
 const SSC = [
   { n: '১', bn: 'ভৌত রাশি এবং তাদের পরিমাপ', en: 'Physical Quantities and Measurement' },
   { n: '২', bn: 'গতি', en: 'Motion', file: 'ssc-ch2.js?v=551f4533', about: 'আটটা টপিকের বিস্তারিত থিওরি, লেখার ভেতরে ২৫টা সিমুলেশন আর ৮টা অ্যানিমেশন, সমাধানসহ প্র্যাকটিস আর MCQ।' },
-  { n: '৩', bn: 'বল', en: 'Force' },
-  { n: '৪', bn: 'কাজ, ক্ষমতা ও শক্তি', en: 'Work, Power and Energy' },
+  { n: '৩', bn: 'বল', en: 'Force', file: 'ssc-ch3.js?v=35210094' },
+  { n: '৪', bn: 'কাজ, ক্ষমতা ও শক্তি', en: 'Work, Power and Energy', file: 'ssc-ch4.js?v=43afd865' },
   { n: '৫', bn: 'পদার্থের অবস্থা ও চাপ', en: 'States of Matter and Pressure' },
   { n: '৬', bn: 'বস্তুর ওপর তাপের প্রভাব', en: 'Effects of Heat on Matter' },
   { n: '৭', bn: 'তরঙ্গ ও শব্দ', en: 'Waves and Sound' },
