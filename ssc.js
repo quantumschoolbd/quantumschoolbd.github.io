@@ -16,10 +16,11 @@ const SSC = [
   { n: '১২', bn: 'বিদ্যুতের চৌম্বক ক্রিয়া', en: 'Magnetic Effects of Current' },
   { n: '১৩', bn: 'তেজস্ক্রিয়তা ও ইলেকট্রনিকস', en: 'Radioactivity and Electronics' },
 ];
+const SSC_ALL = { price: '' };   /* পুরো বই একসাথে কেনার দাম, যেমন '৫০০ টাকা' */
 const BOOK = {};   /* অধ্যায়ের ফাইল এখানে নিজেকে যোগ করে */
 
 const SimKit = (() => {
-const C = { go: '#38c983', sun: '#ffd94a', sky: '#7fd0ff', red: '#ff8f7a', pale: '#f4f0e6', dim: '#9fb0cc', bg: '#050d28', wood: '#c98f52' }, TAU = Math.PI * 2;
+const C = { go: '#35d69b', sun: '#ffd94a', sky: '#7fd0ff', red: '#ff8f7a', pale: '#f4f0e6', dim: '#9fb0cc', bg: '#050d28', wood: '#c98f52' }, TAU = Math.PI * 2;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* আঁকার ছোট ছোট কাজ */
 class Pen { constructor(g) { this.g = g; this.W = 0; this.H = 0 }
@@ -34,7 +35,7 @@ class Pen { constructor(g) { this.g = g; this.W = 0; this.H = 0 }
   car(x, y, c = C.go, s = 1, dir = 1) { const g = this.g; g.save(); g.translate(x, y); g.scale(s * dir, s); this.rect(-30, -22, 60, 15, c, 5); this.poly([[-17, -21], [-10, -34], [10, -34], [20, -21]], c); this.poly([[-12, -22], [-7, -31], [-1, -31], [-1, -22]], '#0c1f42'); this.poly([[2, -22], [2, -31], [8, -31], [14, -22]], '#0c1f42'); this.dot(-17, -6, 7, '#1b2440'); this.dot(17, -6, 7, '#1b2440'); this.dot(-17, -6, 3, C.pale); this.dot(17, -6, 3, C.pale); g.restore() }
   man(x, y, c = C.pale, s = 1, sit = 0) { const g = this.g; g.save(); g.translate(x, y); g.scale(s, s); this.dot(0, sit ? -34 : -46, 7, c); if (sit) { this.line([[0, -26], [0, -9], [13, -9], [13, 0]], c, 5); this.line([[0, -21], [11, -14]], c, 4) } else { this.line([[0, -38], [0, -17]], c, 5); this.line([[-7, 0], [0, -17], [7, 0]], c, 4.5); this.line([[-9, -24], [0, -34], [9, -24]], c, 4) } g.restore() }
   bike(x, y, a = 0, s = 1) { const g = this.g; g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s); this.dot(0, 0, 10, C.sun); this.poly([[16, 0], [7, -6], [7, 6]], C.sun); this.dot(0, 0, 4, '#0c1f42'); g.restore() }
-  tree(x, y, s = 1) { this.rect(x - 3 * s, y - 22 * s, 6 * s, 22 * s, '#7a5634'); this.dot(x, y - 32 * s, 15 * s, '#1f7a52') }
+  tree(x, y, s = 1) { this.rect(x - 3 * s, y - 22 * s, 6 * s, 22 * s, '#7a5634'); this.dot(x, y - 32 * s, 15 * s, '#12835f') }
   axes(x, y, w, h, tx, ty, mx, my, o = {}) { /* (x,y) = বাঁ-নিচের কোনা */ this.line([[x, y - h], [x, y], [x + w, y]], '#ffffff8c', 2); const st = (m, px) => { for (const k of [.1, .2, .5, 1, 2, 5, 10, 20, 50, 100, 200, 500]) if (m / k * (o.gap || 42) <= px) return k; return 1000 }, sx = st(mx, w), sy = st(my, h), f = v => +v.toFixed(2);
     for (let v = 0; v <= mx + 1e-9; v += sx) { const X = x + v / mx * w; if (v) this.line([[X, y], [X, y - h]], '#ffffff14', 1); this.txt(f(v), X, y + 18, C.dim, 'center', 14) } for (let v = sy; v <= my + 1e-9; v += sy) { const Y = y - v / my * h; this.line([[x, Y], [x + w, Y]], '#ffffff14', 1); this.txt(f(v), x - 7, Y + 5, C.dim, 'right', 14) } this.txt(tx, x + w, y + 35, C.dim, 'right', 15); this.txt(ty, x - 4, y - h - 9, C.dim, 'left', 15) } }
 
@@ -66,7 +67,7 @@ const Book = (() => { const $ = i => document.getElementById(i), load = {};
 const toc = () => { $('bk').innerHTML = SSC.map((c, i) => { const t = `<b>${c.n}</b><span><strong>${c.bn}</strong><small>${c.en}</small></span>`; return c.file || c.paid ? `<li><a href="#ssc-${i + 1}">${t}<em>${c.paid ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7.500a4 4 0 0 1 8 0V11"/></svg>' + (c.price || 'খোলো') : 'পড়ো'}</em></a></li>` : `<li class="off"><div>${t}<em>শীঘ্রই আসছে</em></div></li>` }).join('') };
 const get = f => load[f] ??= new Promise((y, n) => { const s = document.createElement('script'); s.src = f; s.onload = y; s.onerror = () => { delete load[f]; n() }; document.head.append(s) });
 let open = 0; const go = part => { const e = part && $('sec-' + part); e ? e.scrollIntoView({ behavior: 'instant' }) : scrollTo({ top: 0, behavior: 'instant' }) };
-let want = 0; async function chapter(n, part) { const c = SSC[n - 1]; want = n; $('cht').textContent = c.bn; $('chs').textContent = `অধ্যায় ${c.n}: ${c.en}`; if (open === n) { go(part); return } open = 0; $('chx').innerHTML = '<p>খুলছে…</p>'; try { if (c.paid && !BOOK[n]) { const t = await Access.open(n, part); if (!t) return; const e = document.createElement('script'); e.textContent = t; document.head.append(e); e.remove() } else if (c.file) await get(c.file) } catch { $('chx').innerHTML = '<p>অধ্যায়টা লোড হয়নি। ইন্টারনেট দেখে পেজটা আবার খোলো।</p>'; return }
+let want = 0; async function chapter(n, part) { if (n === 'all') { want = n; open = 0; $('cht').textContent = 'পুরো বই'; $('chs').textContent = 'SSC Physics, ১৩ অধ্যায় একসাথে'; $('chx').innerHTML = '<p>খুলছে…</p>'; await Access.open(n); return } const c = SSC[n - 1]; want = n; $('cht').textContent = c.bn; $('chs').textContent = `অধ্যায় ${c.n}: ${c.en}`; if (open === n) { go(part); return } open = 0; $('chx').innerHTML = '<p>খুলছে…</p>'; try { if (c.paid && !BOOK[n]) { const t = await Access.open(n, part); if (!t) return; const e = document.createElement('script'); e.textContent = t; document.head.append(e); e.remove() } else if (c.file) await get(c.file) } catch { $('chx').innerHTML = '<p>অধ্যায়টা লোড হয়নি। ইন্টারনেট দেখে পেজটা আবার খোলো।</p>'; return }
   if (n !== want) return;
   const b = BOOK[n]; open = n; $('chx').innerHTML = b.parts.map((p, i) => `<section id="sec-${i + 1}"><h2>${p.no ? `<span>${p.no}</span> ` : ''}${p.bn}${p.en ? `<small>${p.en}</small>` : ''}</h2>${p.html}</section>`).join(''); $('chn').innerHTML = '<b>এই অধ্যায়ে</b>' + b.parts.map((p, i) => `<a href="#ssc-${n}-${i + 1}">${p.no ? p.no + ' ' : ''}${p.bn}</a>`).join('');
   $('chx').querySelectorAll('[data-sim]').forEach(e => { e.id = 's-' + e.dataset.sim; SimKit.mount(e, b.sims[e.dataset.sim]) }); $('chx').querySelectorAll('[data-quiz]').forEach(e => SimKit.quiz(e, b.quiz[e.dataset.quiz])); c.paid ? Access.stamp() : $('chx').classList.remove('who-bg'); requestAnimationFrame(() => go(part)) }
