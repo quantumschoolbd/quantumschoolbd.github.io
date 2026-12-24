@@ -3,7 +3,7 @@
    পেইড অধ্যায়: paid: true আর price: '১০০ টাকা' বসাও, লেখাটা #admin পেজ থেকে তোলো। */
 const SSC = [
   { n: '১', bn: 'ভৌত রাশি এবং তাদের পরিমাপ', en: 'Physical Quantities and Measurement' },
-  { n: '২', bn: 'গতি', en: 'Motion', paid: true, price: '', about: 'আটটা টপিকের বিস্তারিত থিওরি, লেখার ভেতরে ২৫টা সিমুলেশন, সমাধানসহ প্র্যাকটিস আর MCQ।' },
+  { n: '২', bn: 'গতি', en: 'Motion', file: 'ssc-ch2.js?v=551f4533', about: 'আটটা টপিকের বিস্তারিত থিওরি, লেখার ভেতরে ২৫টা সিমুলেশন আর ৮টা অ্যানিমেশন, সমাধানসহ প্র্যাকটিস আর MCQ।' },
   { n: '৩', bn: 'বল', en: 'Force' },
   { n: '৪', bn: 'কাজ, ক্ষমতা ও শক্তি', en: 'Work, Power and Energy' },
   { n: '৫', bn: 'পদার্থের অবস্থা ও চাপ', en: 'States of Matter and Pressure' },
@@ -64,11 +64,12 @@ return { C, TAU, mount, F, quiz, calm } })();
 
 /* ---------- বই আর অধ্যায়ের পেজ ---------- */
 const Book = (() => { const $ = i => document.getElementById(i), load = {};
-const toc = () => { $('bk').innerHTML = SSC.map((c, i) => { const t = `<b>${c.n}</b><span><strong>${c.bn}</strong><small>${c.en}</small></span>`; return c.file || c.paid ? `<li><a href="#ssc-${i + 1}">${t}<em>${c.paid ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7.500a4 4 0 0 1 8 0V11"/></svg>' + (c.price || 'খোলো') : 'পড়ো'}</em></a></li>` : `<li class="off"><div>${t}<em>শীঘ্রই আসছে</em></div></li>` }).join('') };
+const toc = () => { const all = document.querySelector('.allin'); if (all) all.style.display = SSC.some(c => c.paid) ? '' : 'none';   /* পেইড অধ্যায় না থাকলে কেনার বাক্স লুকানো */
+  $('bk').innerHTML = SSC.map((c, i) => { const t = `<b>${c.n}</b><span><strong>${c.bn}</strong><small>${c.en}</small></span>`; return c.file || c.paid ? `<li><a href="#ssc-${i + 1}">${t}<em>${c.paid ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7.500a4 4 0 0 1 8 0V11"/></svg>' + (c.price || 'খোলো') : 'পড়ো'}</em></a></li>` : `<li class="off"><div>${t}<em>শীঘ্রই আসছে</em></div></li>` }).join('') };
 const get = f => load[f] ??= new Promise((y, n) => { const s = document.createElement('script'); s.src = f; s.onload = y; s.onerror = () => { delete load[f]; n() }; document.head.append(s) });
 let open = 0; const go = part => { const e = part && $('sec-' + part); e ? e.scrollIntoView({ behavior: 'instant' }) : scrollTo({ top: 0, behavior: 'instant' }) };
 let want = 0; async function chapter(n, part) { if (n === 'all') { want = n; open = 0; $('cht').textContent = 'পুরো বই'; $('chs').textContent = 'SSC Physics, ১৩ অধ্যায় একসাথে'; $('chx').innerHTML = '<p>খুলছে…</p>'; await Access.open(n); return } const c = SSC[n - 1]; want = n; $('cht').textContent = c.bn; $('chs').textContent = `অধ্যায় ${c.n}: ${c.en}`; if (open === n) { go(part); return } open = 0; $('chx').innerHTML = '<p>খুলছে…</p>'; try { if (c.paid && !BOOK[n]) { const t = await Access.open(n, part); if (!t) return; const e = document.createElement('script'); e.textContent = t; document.head.append(e); e.remove() } else if (c.file) await get(c.file) } catch { $('chx').innerHTML = '<p>অধ্যায়টা লোড হয়নি। ইন্টারনেট দেখে পেজটা আবার খোলো।</p>'; return }
   if (n !== want) return;
   const b = BOOK[n]; open = n; $('chx').innerHTML = b.parts.map((p, i) => `<section id="sec-${i + 1}"><h2>${p.no ? `<span>${p.no}</span> ` : ''}${p.bn}${p.en ? `<small>${p.en}</small>` : ''}</h2>${p.html}</section>`).join(''); $('chn').innerHTML = '<b>এই অধ্যায়ে</b>' + b.parts.map((p, i) => `<a href="#ssc-${n}-${i + 1}">${p.no ? p.no + ' ' : ''}${p.bn}</a>`).join('');
-  $('chx').querySelectorAll('[data-sim]').forEach(e => { e.id = 's-' + e.dataset.sim; SimKit.mount(e, b.sims[e.dataset.sim]) }); $('chx').querySelectorAll('[data-quiz]').forEach(e => SimKit.quiz(e, b.quiz[e.dataset.quiz])); c.paid ? Access.stamp() : $('chx').classList.remove('who-bg'); requestAnimationFrame(() => go(part)) }
+  $('chx').querySelectorAll('[data-sim]').forEach(e => { e.id = 's-' + e.dataset.sim; SimKit.mount(e, b.sims[e.dataset.sim]) }); window.Clips?.($('chx')); $('chx').querySelectorAll('[data-quiz]').forEach(e => SimKit.quiz(e, b.quiz[e.dataset.quiz])); c.paid ? Access.stamp() : $('chx').classList.remove('who-bg'); requestAnimationFrame(() => go(part)) }
 toc(); return { chapter, forget() { SSC.forEach((c, i) => { if (c.paid) delete BOOK[i + 1] }); open = 0 }, has: n => !!(SSC[n - 1]?.file || SSC[n - 1]?.paid) } })();
