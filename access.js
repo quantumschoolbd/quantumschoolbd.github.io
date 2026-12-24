@@ -63,6 +63,39 @@ service cloud.firestore {
       let p = /databases/$(db)/documents/orders/$(request.auth.uid + '__' + item);
       return exists(p) && get(p).data.status == 'ok';
     }
+    function goodEntry(id) {
+      let d = request.resource.data;
+      let c = get(/databases/$(db)/documents/contests/$(d.c)).data;
+      return signedIn()
+        && d.keys().hasOnly(['uid', 'email', 'name', 'cls', 'inst', 'show', 'c', 'pick', 'at'])
+        && d.uid == request.auth.uid
+        && d.email == request.auth.token.email
+        && d.at == request.time
+        && id == request.auth.uid + '__' + d.c
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 60
+        && d.cls is string && d.cls.size() >= 1 && d.cls.size() <= 40
+        && d.inst is string && d.inst.size() >= 2 && d.inst.size() <= 100
+        && d.show is bool
+        && d.pick is list && d.pick.size() == c.n
+        && request.time >= c.start && request.time < c.end;
+    }
+    match /contests/{c} {
+      allow get: if owner() || request.time >= resource.data.start;
+      allow write: if owner();
+    }
+    match /contestkeys/{c} {
+      allow get: if owner() || request.time >= resource.data.end;
+      allow write: if owner();
+    }
+    match /contestresults/{c} {
+      allow get: if true;
+      allow write: if owner();
+    }
+    match /entries/{id} {
+      allow get: if owner() || (signedIn() && id.matches(request.auth.uid + '__.*'));
+      allow list, delete: if owner();
+      allow create: if goodEntry(id);
+    }
     match /chapters/{ch} {
       allow read: if owner() || (signedIn()
         && (paid(ch) || (ch.matches('ssc-[0-9]+') && paid('ssc-all'))));
@@ -86,9 +119,9 @@ async function admin() { const box = $('adm'); box.innerHTML = '<p>খুলছ�
   const seen = {}; all.forEach(o => (seen[o.trx] ??= new Set).add(o.uid)); const day = o => { try { return o.at.toDate().toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' }) } catch { return '' } }, by = s => all.filter(o => o.status === s);
   const row = o => `<div class="ord" data-id="${E(o.id)}"><div><b>${E(o.name)}</b> <span>${E(o.phone)}</span><br>${E(o.email)}<br>${E(nm(o.ch))}, TrxID <b>${E(o.trx)}</b>${seen[o.trx].size > 1 ? '<br><em>সাবধান: এই TrxID একাধিক জন দিয়েছে</em>' : ''}<br><small>${day(o)}</small></div><div class="acts">${o.status !== 'ok' ? '<button class="btn go" data-s="ok">অনুমোদন দাও</button>' : `<a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(o.email)}&su=${encodeURIComponent('Quantum School: ' + nm(o.ch))}&body=${encodeURIComponent('তোমার অধ্যায় খুলে গেছে। এই Gmail দিয়ে লগ ইন করে পড়ো: ' + o.email + '\n' + location.origin + location.pathname + '#' + o.ch)}">ইমেইলে জানাও</a>`}${o.status !== 'no' ? `<button class="btn" data-s="no">${o.status === 'ok' ? 'বন্ধ করো' : 'মেলেনি'}</button>` : ''}</div></div>`;
   const sec = (t, s, e) => `<h2 class="sub">${t} (${by(s).length})</h2>${by(s).map(row).join('') || `<p>${e}</p>`}`;
-  box.innerHTML = `${sec('নতুন অর্ডার', 'new', 'এখন নতুন কোনো অর্ডার নেই।')}<p class="acts" style="margin-top:20px"><button class="btn" id="ag">আবার দেখো</button></p>${sec('অনুমোদিত ছাত্র', 'ok', 'এখনো কেউ নেই।')}${by('no').length ? sec('বাতিল বা বন্ধ', 'no', '') : ''}<h2 class="sub">অধ্যায় তোলা</h2><p>অধ্যায়ের <b>.qsb</b> ফাইলটা এখানে দাও। নতুন ভার্সন এলে একইভাবে আবার দিলেই হবে।</p><p><input type="file" id="up" accept=".qsb" aria-label="অধ্যায়ের ফাইল"></p><p id="um" role="status"></p><h2 class="sub">Firestore নিয়ম</h2><p>সাইট আপডেটের পর নিয়ম বদলাতে বললে এখান থেকে কপি করে Firebase-এর Firestore → Rules-এ বসাও, তারপর Publish চাপো।</p><p><button class="btn" id="cp">নিয়ম কপি করো</button></p>`;
+  box.innerHTML = `${sec('নতুন অর্ডার', 'new', 'এখন নতুন কোনো অর্ডার নেই।')}<p class="acts" style="margin-top:20px"><button class="btn" id="ag">আবার দেখো</button></p>${sec('অনুমোদিত ছাত্র', 'ok', 'এখনো কেউ নেই।')}${by('no').length ? sec('বাতিল বা বন্ধ', 'no', '') : ''}<h2 class="sub">ফাইল তোলা</h2><p>অধ্যায় বা কনটেস্টের <b>.qsb</b> ফাইল এখানে দাও। নতুন ভার্সন এলে একইভাবে আবার দিলেই হবে।</p><p><input type="file" id="up" accept=".qsb" aria-label="অধ্যায়ের ফাইল"></p><p id="um" role="status"></p><div id="ac"></div><h2 class="sub">Firestore নিয়ম</h2><p>সাইট আপডেটের পর নিয়ম বদলাতে বললে এখান থেকে কপি করে Firebase-এর Firestore → Rules-এ বসাও, তারপর Publish চাপো।</p><p><button class="btn" id="cp">নিয়ম কপি করো</button></p>`;
   $('cp').onclick = async () => { try { await navigator.clipboard.writeText(RULES(u.email)); $('cp').textContent = 'কপি হয়েছে' } catch { $('cp').textContent = 'কপি হয়নি' } };
-  $('ag').onclick = admin; box.querySelectorAll('[data-s]').forEach(b => b.onclick = async () => { const s = b.dataset.s, r = b.closest('.ord'); if (s === 'no' && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'নিশ্চিত? আবার চাপো'; return } r.querySelectorAll('button').forEach(x => x.disabled = true); try { await L.updateDoc(L.doc(L.db, 'orders', r.dataset.id), { status: s }); admin() } catch { r.querySelectorAll('button').forEach(x => x.disabled = false); b.textContent = 'হয়নি, আবার চাপো' } });
-  $('up').onchange = async e => { const f = e.target.files[0], m = $('um'); if (!f) return; m.textContent = 'উঠছে…'; let j; try { j = JSON.parse(await f.text()); if (!/^ssc-\d+$/.test(j.ch) || !(await un(j.d)).includes('BOOK[')) throw 0 } catch { m.textContent = 'এটা ঠিক ফাইল নয়। নামের শেষে .qsb থাকা ফাইলটা দাও।'; return } try { await L.setDoc(L.doc(L.db, 'chapters', j.ch), { d: j.d, at: L.serverTimestamp() }); m.textContent = nm(j.ch) + ' উঠে গেছে।' } catch { m.textContent = 'ওঠেনি। ইন্টারনেট দেখে আবার দাও।' } } }
+  Contest.admin($('ac'), L); $('ag').onclick = admin; box.querySelectorAll('[data-s]').forEach(b => b.onclick = async () => { const s = b.dataset.s, r = b.closest('.ord'); if (s === 'no' && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'নিশ্চিত? আবার চাপো'; return } r.querySelectorAll('button').forEach(x => x.disabled = true); try { await L.updateDoc(L.doc(L.db, 'orders', r.dataset.id), { status: s }); admin() } catch { r.querySelectorAll('button').forEach(x => x.disabled = false); b.textContent = 'হয়নি, আবার চাপো' } });
+  $('up').onchange = async e => { const f = e.target.files[0], m = $('um'); if (!f) return; m.textContent = 'উঠছে…'; let j; try { j = JSON.parse(await f.text()); if (j.contest) { const go = await Contest.upload(j, L); try { m.textContent = await go() + ' উঠে গেছে।'; $('ac').innerHTML = ''; Contest.admin($('ac'), L) } catch (x) { m.textContent = denied(x) ? 'ওঠেনি। আগে নিচের নতুন নিয়মটা Firebase-এ বসাও, তারপর আবার দাও।' : 'ওঠেনি। ইন্টারনেট দেখে আবার দাও।' } return } if (!/^ssc-\d+$/.test(j.ch) || !(await un(j.d)).includes('BOOK[')) throw 0 } catch { m.textContent = 'এটা ঠিক ফাইল নয়। নামের শেষে .qsb থাকা ফাইলটা দাও।'; return } try { await L.setDoc(L.doc(L.db, 'chapters', j.ch), { d: j.d, at: L.serverTimestamp() }); m.textContent = nm(j.ch) + ' উঠে গেছে।' } catch { m.textContent = 'ওঠেনি। ইন্টারনেট দেখে আবার দাও।' } } }
 const changed = () => { if (/^#ssc-(\d+|all)/.test(location.hash) && here) { if (!$('chx').querySelector('.sim')) Book.chapter(...here); else if (!QS.me()) { Book.forget(); Book.chapter(...here) } } if (location.hash === '#admin') admin() };
-return { open, stamp, admin, changed, RULES } })();
+return { open, stamp, admin, changed, RULES, db, user, un, denied } })();

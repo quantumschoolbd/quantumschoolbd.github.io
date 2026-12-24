@@ -57,18 +57,26 @@ const COURSES = [
   { title: 'Conceptual Physics', about: 'যেসব টপিক আমরা মুখস্থ করি কিন্তু বুঝি না, সেগুলো একটা একটা করে।', info: '২০টি লেসন', price: '', image: 'video-5.jpg', link: 'https://www.youtube.com/playlist?list=PLZYo4OqB1FFLmhFGAeD3ijeh7Lxhcv2sN' },
 ];
 
-/* ৬. কনটেস্ট। নমুনা:
+/* ৬. কনটেস্ট। id থাকলে সেটা সাইটেই হয় (প্রশ্ন .qsb ফাইলে, Admin পেজ থেকে তোলা)। বাইরের ফর্মে হলে নমুনা:
   { title: 'কনটেস্টের নাম', date: '১৫ জানুয়ারি ২০২৭, রাত ৮টা', about: 'কারা অংশ নিতে পারবে, কী কী থাকবে', form: '', result: '' },
   কনটেস্ট শেষ হলে result-এ ফলাফলের লিংক দাও, তখন সেটা "আগের কনটেস্ট"-এ চলে যাবে। */
 const CONTESTS = [
+  { id: 'ny2027', title: 'Happy New Year Contest 2027', sub: 'Quantum School-এর ১ম ফিজিক্স কনটেস্ট',
+    start: '2026-12-25T00:00:00+06:00', end: '2027-01-26T00:00:00+06:00',
+    date: '২৫ ডিসেম্বর ২০২৬ থেকে ২৫ জানুয়ারি ২০২৭', opens: '২৫ ডিসেম্বর, রাত ১২টা',
+    about: '৮টা প্রশ্ন, মুখস্থ সূত্র নয়, ভাবনা দিয়ে সমাধান। সবার জন্য খোলা, বিনামূল্যে।',
+    rules: ['মোট ৮টা প্রশ্ন, প্রতিটায় ১ নম্বর। ভুল উত্তরে নম্বর কাটা যায় না।', 'সময় ২৫ জানুয়ারি রাত ১১:৫৯ পর্যন্ত। তার আগে যখন খুশি উত্তর দাও।', 'একটা Gmail দিয়ে একবারই জমা দেওয়া যায়। জমা দেওয়ার পর বদলানো যাবে না।', 'নম্বর সমান হলে যে আগে জমা দিয়েছে, সে এগিয়ে থাকবে।', 'নিজে ভেবে করো। ফলাফল আর সমাধান কনটেস্ট শেষে এই পেজেই পাবে।'] },
 ];
 
-/* ৭. প্রথম পেজের ভিডিও। image-এ ছবির নাম */
-const VIDEOS = [
-  { title: 'y অক্ষের সাপেক্ষে ক্ষেত্রফল নির্ণয়', time: '৫:২০', image: 'video-1.jpg', link: 'https://www.youtube.com/watch?v=ZkTGKYorZ0g' },
-  { title: 'চৌম্বকক্ষেত্রে চার্জ কোন পথে চলে?', time: '২০:২৬', image: 'video-2.jpg', link: 'https://www.youtube.com/watch?v=fvzI2nGUC50' },
-  { title: 'পয়েন্টিং ভেক্টর: আলো কীভাবে শক্তি বয়ে আনে?', time: '২৩:০৪', image: 'video-3.jpg', link: 'https://www.youtube.com/watch?v=R4h23GKpxbM' },
-  { title: 'স্থানিক ও কালিক পর্যাবৃত্ত', time: '২৫:৫৪', image: 'video-6.jpg', link: 'https://www.youtube.com/watch?v=aceDlSEOV_A' },
+/* ৭. Manim অ্যানিমেশন। সবগুলো Animation পেজে দেখায়। image আর link থাকলে প্রথম চারটা প্রথম পেজের Latest on YouTube-এও আসে।
+   clip: 'anim-area' মানে anim-area.mp4 (ভিডিও) আর anim-area.jpg (ছবি), দুটোই GitHub-এ থাকতে হবে।
+   link: পুরো YouTube ভিডিও, না থাকলে '' */
+const ANIMS = [
+  { clip: 'anim-fourier', title: 'ঘুরন্ত বৃত্ত দিয়ে ‘ক’ লেখা', about: '৯০টা বৃত্ত, একটার মাথায় আরেকটা। প্রতিটা নিজের সমান বেগে শুধু ঘুরছে, তবু শেষ বিন্দুটা ‘ক’ লিখে ফেলে। এটাই ফুরিয়ার সিরিজ।', time: '', link: '' },
+  { clip: 'anim-area', image: 'video-1.jpg', title: 'y অক্ষের সাপেক্ষে ক্ষেত্রফল নির্ণয়', about: 'সরু সরু আড়াআড়ি ফালি যোগ করতে করতে পুরো ক্ষেত্রফল। যোগফল গিয়ে থামে ৪.৫-এ।', time: '৫:২০', link: 'https://www.youtube.com/watch?v=ZkTGKYorZ0g' },
+  { clip: 'anim-charge', image: 'video-2.jpg', title: 'চৌম্বকক্ষেত্রে চার্জ কোন পথে চলে?', about: 'বল সবসময় বেগের সাথে লম্ব। তাই দ্রুতি বদলায় না, শুধু দিক বদলায়, আর পথটা হয় সর্পিল।', time: '২০:২৬', link: 'https://www.youtube.com/watch?v=fvzI2nGUC50' },
+  { clip: 'anim-poynting', image: 'video-3.jpg', title: 'পয়েন্টিং ভেক্টর: আলো কীভাবে শক্তি বয়ে আনে?', about: 'তড়িৎক্ষেত্র আর চৌম্বকক্ষেত্র একে অন্যের সাথে লম্ব। শক্তি চলে দুটোরই লম্ব দিকে, সবুজ তীর বরাবর।', time: '২৩:০৪', link: 'https://www.youtube.com/watch?v=R4h23GKpxbM' },
+  { clip: 'anim-period', image: 'video-6.jpg', title: 'স্থানিক ও কালিক পর্যাবৃত্ত', about: 'তরঙ্গ একই চেহারা ফেরত আনে দুইভাবে: জায়গা বদলালে λ পরপর, আর সময় গেলে T পরপর।', time: '২৫:৫৪', link: 'https://www.youtube.com/watch?v=aceDlSEOV_A' },
 ];
 
 /* ৮. YouTube প্লেলিস্ট: বিষয়, নাম, ভিডিও সংখ্যা, লিংকের শেষ অংশ */
