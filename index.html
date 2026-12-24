@@ -51,7 +51,7 @@ a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}img{max-
 /* প্রথম অংশ */
 .hero{position:relative;overflow:hidden}.hero .w{position:relative}.eq,.ph::before{content:"";position:absolute;inset:0 0 -900px;background:url(equations.svg) 50% 0/1500px 900px;opacity:.13;pointer-events:none;animation:drift 150s linear infinite}
 /* উপরের অংশে তারার আকাশ, দুই মোডেই একই */
-.top,.hero,.ph{background:#050914 url(space.jpg) 50% 0/max(100vw,1600px) auto}.hero,.ph{background-position:50% calc(-1*var(--th,75px))}
+.top,.hero,.ph{background:#050914 url(space.jpg?v=263ef2c7) 50% 0/max(100vw,1600px) auto}.hero,.ph{background-position:50% calc(-1*var(--th,75px))}
 @keyframes drift{to{transform:translateY(-900px)}}
 .a{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:center;padding-block:52px 46px}.a>div{padding-right:24px}.a h1{font-size:clamp(42.5px,5.52vw,70px);line-height:1.12}.a h1 span{display:block;color:var(--gt)}.a .tag{font-size:21px;line-height:1.5;color:var(--soft);margin:16px 0 28px}
 .tri{border-left:1px solid var(--line);padding-left:40px}.tri canvas{display:block;width:100%;height:330px;touch-action:pan-y;cursor:grab}.tri canvas:active{cursor:grabbing}.tri p{font-size:15.5px;line-height:1.45;color:var(--soft);margin-top:10px;min-height:2.9em}.tri button{background:none;border:0;padding:8px 0;color:var(--gt);font:700 15.5px var(--bold);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
@@ -172,10 +172,10 @@ input:not([type=radio]),select,textarea{font-size:max(16px,1em)!important}
 <nav aria-label="Quantum School"><h2>Quantum School</h2><a href="#contest">Contest</a><a href="#blog">Blog</a><a href="#about">About Us</a></nav>
 <p class="end" style="max-width:none;margin:0">Thinking outside the box.</p></div></footer>
 
-<script src="data.js"></script>
-<script src="lab.js"></script>
-<script src="ssc.js"></script>
-<script src="access.js"></script>
+<script src="data.js?v=f3368a30"></script>
+<script src="lab.js?v=66fedc18"></script>
+<script src="ssc.js?v=81058931"></script>
+<script src="access.js?v=acb5a4ab"></script>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -288,7 +288,7 @@ const inl=s=>E(s).replace(/!\[(.*?)\]\((.*?)\)/g,(m,a,u)=>`<img src="${u}" alt="
 const body=t=>{let o='',u=0;for(const l of t.split('\n')){const li=l.startsWith('- ');if(li&&!u)o+='<ul>';if(!li&&u)o+='</ul>';u=li;if(!l.trim())continue;o+=li?`<li>${inl(l.slice(2))}</li>`:l.startsWith('## ')?`<h2>${inl(l.slice(3))}</h2>`:`<p>${inl(l)}</p>`}return o+(u?'</ul>':'')};
 const SEC=[['Olympiads','অলিম্পিয়াডের প্রস্তুতি, সমস্যা আর অভিজ্ঞতা।'],['Academic','স্কুল, কলেজ আর বিশ্ববিদ্যালয়ের পড়াশোনা।'],['Physics Learning','নিজে নিজে ফিজিক্স শেখার পথ।']],
 blog=()=>{const at=p=>SEC.some(c=>c[0]===p.section)?p.section:'Physics Learning';$('blog-in').innerHTML=POSTS.length?SEC.map(([n,d])=>{const L=POSTS.map((p,i)=>[p,i]).filter(([p])=>at(p)===n);return `<section class="bs"><div class="bh"><h2>${n}</h2><p>${d}</p></div><div>${L.map(([p,i])=>`<a href="#post-${POSTS.length-i}"><h3>${E(p.title)}</h3><p>${E(p.summary)}</p><b>পড়ো</b></a>`).join('')||'<p class="no">লেখা শীঘ্রই আসছে।</p>'}</div></section>`}).join(''):'<p>লেখাগুলো লোড হয়নি। পেজটা আবার খোলো।</p>'};
-fetch('blog.txt').then(r=>r.ok?r.text():'').then(t=>{POSTS=t.replace(/\r/g,'').split('\n').filter(l=>!l.startsWith('//')).join('\n').split(/^=====+\s*$/m).map(b=>{const p={},L=b.trim().split('\n');while(L.length&&/^(title|by|summary|date|section):/.test(L[0])){const m=L.shift().match(/^(\w+):\s*(.*)$/);p[m[1]]=m[2]}p.text=L.join('\n');return p}).filter(p=>p.title);blog();show()}).catch(blog);
+fetch('blog.txt?v=12c890ef').then(r=>r.ok?r.text():'').then(t=>{POSTS=t.replace(/\r/g,'').split('\n').filter(l=>!l.startsWith('//')).join('\n').split(/^=====+\s*$/m).map(b=>{const p={},L=b.trim().split('\n');while(L.length&&/^(title|by|summary|date|section):/.test(L[0])){const m=L.shift().match(/^(\w+):\s*(.*)$/);p[m[1]]=m[2]}p.text=L.join('\n');return p}).filter(p=>p.title);blog();show()}).catch(blog);
 let kx;const math=()=>{if(!$('px').textContent.includes('$'))return;kx??=(async()=>{const b='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/',s=(u)=>new Promise((y,n)=>{const e=document.createElement('script');e.src=b+u;e.onload=y;e.onerror=n;document.head.append(e)});document.head.insertAdjacentHTML('beforeend',`<link rel="stylesheet" href="${b}katex.min.css">`);await s('katex.min.js');await s('contrib/auto-render.min.js')})();kx.then(()=>renderMathInElement($('px'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})).catch(()=>{})};
 
 /* ---------- লগইন: Google অ্যাকাউন্ট (Firebase)। data.js-এর LOGIN পূরণ করলে চালু হয় ---------- */
